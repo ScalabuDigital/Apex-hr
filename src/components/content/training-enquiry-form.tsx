@@ -1,0 +1,204 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import type { TrainingAudience } from "@/config/training";
+
+interface TrainingEnquiryFormProps {
+  audience: TrainingAudience;
+  /** Programme names offered in the "interested in" list. */
+  programmeOptions: string[];
+  /** Pre-selected programme, when the form sits on a programme page. */
+  defaultProgramme?: string;
+}
+
+const inputClasses =
+  "rounded-md border border-border-subtle bg-surface-page px-3 py-2.5 text-body text-navy outline-none transition-colors duration-(--duration-fast) focus-visible:border-navy";
+
+const corporateSizes = ["1–9", "10–49", "50–249", "250–999", "1,000+"];
+const corporateFormats = ["At our premises", "At a venue", "Online", "A mix", "Not sure yet"];
+const professionalFormats = ["Online", "In person", "Either", "Not sure yet"];
+
+function Field({ id, label, children, wide = false }: { id: string; label: string; children: React.ReactNode; wide?: boolean }) {
+  return (
+    <div className={cn("flex flex-col gap-1.5", wide && "sm:col-span-2")}>
+      <label htmlFor={id} className="text-small font-semibold text-navy">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Enquiry form for the UK training pages. Like the site's contact
+ * form (src/components/content/contact-enquiry-form.tsx), there is no
+ * backend: submitting opens the visitor's email app with a pre-filled
+ * message to Apex HR and says so plainly, rather than showing a fake
+ * "sent" state. Corporate and professional versions ask for the fields
+ * listed in docs/TRAINING-UK.md.
+ */
+export function TrainingEnquiryForm({ audience, programmeOptions, defaultProgramme }: TrainingEnquiryFormProps) {
+  const [status, setStatus] = useState<string | null>(null);
+  const isCorporate = audience === "corporate";
+  const idPrefix = `training-${audience}`;
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const value = (name: string) => String(data.get(name) ?? "").trim();
+    const programme = value("programme");
+
+    const lines = isCorporate
+      ? [
+          "Enquiry type: Corporate training (UK)",
+          `Programme: ${programme}`,
+          `Organisation: ${value("organisation")}`,
+          value("industry") && `Industry: ${value("industry")}`,
+          `Name: ${value("name")}`,
+          value("jobTitle") && `Job title: ${value("jobTitle")}`,
+          value("employees") && `Number of employees: ${value("employees")}`,
+          value("format") && `Preferred delivery: ${value("format")}`,
+          value("timing") && `Proposed timing: ${value("timing")}`,
+          `Email: ${value("email")}`,
+          value("phone") && `Phone: ${value("phone")}`,
+        ]
+      : [
+          "Enquiry type: Exam preparation (UK)",
+          `Programme: ${programme}`,
+          `Name: ${value("name")}`,
+          value("level") && `Level or papers: ${value("level")}`,
+          value("format") && `Preferred format: ${value("format")}`,
+          value("start") && `Preferred start: ${value("start")}`,
+          `Email: ${value("email")}`,
+          value("phone") && `Phone or WhatsApp: ${value("phone")}`,
+        ];
+    const message = value("message");
+    const body = [...lines.filter((line): line is string => Boolean(line)), "", message].join("\n");
+    const subject = isCorporate
+      ? `Training proposal request: ${programme}`
+      : `Exam preparation enquiry: ${programme}`;
+
+    window.location.href = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus(
+      `Your email app should now open with this enquiry addressed to Apex HR. If it doesn't open, email ${siteConfig.contactEmail} directly.`,
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-md border border-border-subtle bg-surface-card p-6 sm:p-8">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field id={`${idPrefix}-programme`} label="Programme" wide>
+          <select
+            id={`${idPrefix}-programme`}
+            name="programme"
+            defaultValue={defaultProgramme ?? programmeOptions[0]}
+            className={inputClasses}
+          >
+            {programmeOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </Field>
+
+        {isCorporate && (
+          <>
+            <Field id={`${idPrefix}-organisation`} label="Organisation">
+              <input id={`${idPrefix}-organisation`} name="organisation" type="text" required autoComplete="organization" className={inputClasses} />
+            </Field>
+            <Field id={`${idPrefix}-industry`} label="Industry">
+              <input id={`${idPrefix}-industry`} name="industry" type="text" placeholder="e.g. Professional services, Healthcare" className={inputClasses} />
+            </Field>
+          </>
+        )}
+
+        <Field id={`${idPrefix}-name`} label="Your name">
+          <input id={`${idPrefix}-name`} name="name" type="text" required autoComplete="name" className={inputClasses} />
+        </Field>
+
+        {isCorporate ? (
+          <>
+            <Field id={`${idPrefix}-job-title`} label="Your job title">
+              <input id={`${idPrefix}-job-title`} name="jobTitle" type="text" autoComplete="organization-title" className={inputClasses} />
+            </Field>
+            <Field id={`${idPrefix}-employees`} label="Number of employees">
+              <select id={`${idPrefix}-employees`} name="employees" defaultValue="" className={inputClasses}>
+                <option value="">Select</option>
+                {corporateSizes.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id={`${idPrefix}-format`} label="Preferred delivery">
+              <select id={`${idPrefix}-format`} name="format" defaultValue="" className={inputClasses}>
+                <option value="">Select</option>
+                {corporateFormats.map((format) => (
+                  <option key={format} value={format}>
+                    {format}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id={`${idPrefix}-timing`} label="Proposed timing">
+              <input id={`${idPrefix}-timing`} name="timing" type="text" placeholder="e.g. Q2 2027" className={inputClasses} />
+            </Field>
+          </>
+        ) : (
+          <>
+            <Field id={`${idPrefix}-level`} label="Level or papers">
+              <input id={`${idPrefix}-level`} name="level" type="text" placeholder="e.g. SHRM-CP, ACCA Applied Skills" className={inputClasses} />
+            </Field>
+            <Field id={`${idPrefix}-format`} label="Preferred format">
+              <select id={`${idPrefix}-format`} name="format" defaultValue="" className={inputClasses}>
+                <option value="">Select</option>
+                {professionalFormats.map((format) => (
+                  <option key={format} value={format}>
+                    {format}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id={`${idPrefix}-start`} label="When would you like to start?">
+              <input id={`${idPrefix}-start`} name="start" type="text" placeholder="e.g. Next month" className={inputClasses} />
+            </Field>
+          </>
+        )}
+
+        <Field id={`${idPrefix}-email`} label={isCorporate ? "Business email" : "Email address"}>
+          <input id={`${idPrefix}-email`} name="email" type="email" required autoComplete="email" className={inputClasses} />
+        </Field>
+        <Field id={`${idPrefix}-phone`} label={isCorporate ? "Phone number" : "Phone or WhatsApp"}>
+          <input id={`${idPrefix}-phone`} name="phone" type="tel" autoComplete="tel" className={inputClasses} />
+        </Field>
+
+        <Field id={`${idPrefix}-message`} label={isCorporate ? "What do your teams need?" : "Anything else we should know?"} wide>
+          <textarea id={`${idPrefix}-message`} name="message" rows={4} className={cn(inputClasses, "resize-y")} />
+        </Field>
+      </div>
+
+      <label className="flex items-start gap-3 text-small text-text-secondary">
+        <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-navy" />
+        <span>I agree that Apex HR may use these details to respond to my enquiry in line with its privacy policy.</span>
+      </label>
+
+      <button
+        type="submit"
+        className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 text-body font-bold text-navy transition-transform duration-(--duration-fast) hover:scale-[1.02]"
+      >
+        {isCorporate ? "Request a training proposal" : "Send my enquiry"}
+        <Send aria-hidden="true" className="h-4 w-4" />
+      </button>
+
+      <div aria-live="polite" className="min-h-6 text-small text-text-secondary">
+        {status}
+      </div>
+    </form>
+  );
+}

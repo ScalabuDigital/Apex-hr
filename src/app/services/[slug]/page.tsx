@@ -18,6 +18,7 @@ import {
   serviceLocationCombos,
 } from "@/config/service-locations";
 import { ServicePageTemplate } from "@/components/templates/service-page-template";
+import { TrainingBand } from "@/components/sections/training-band";
 import { ServiceCategoryTemplate } from "@/components/templates/service-category-template";
 import { ServiceLocationTemplate } from "@/components/templates/service-location-template";
 import { CategoryLocationTemplate } from "@/components/templates/category-location-template";
@@ -133,6 +134,7 @@ export default async function ServiceOrCategoryPage({ params }: PageProps) {
           category={content}
           childServices={getServicesByCategory(category.slug)}
         />
+        <TrainingBand serviceSlug={category.slug} />
       </>
     );
   }
@@ -170,6 +172,7 @@ export default async function ServiceOrCategoryPage({ params }: PageProps) {
           service={content}
           showForEmployersLink
         />
+        <TrainingBand serviceSlug={service.slug} />
       </>
     );
   }

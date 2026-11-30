@@ -110,13 +110,13 @@ describe("4 & 5. Every indexable URL appears exactly once across the child sitem
     expect(new Set(actual).size).toBe(actual.length);
   });
 
-  it("totals 215 unique URLs across the seven child sitemaps in this WordPress-unconfigured test environment (insight categories hidden)", async () => {
+  it("totals 227 unique URLs across the seven child sitemaps in this WordPress-unconfigured test environment (insight categories hidden)", async () => {
     const actual: string[] = [];
     for (const path of CHILD_SITEMAP_PATHS) {
       const { doc } = await xmlDocFrom(await CHILD_SITEMAP_HANDLERS[path]());
       actual.push(...locsOf(doc, "url"));
     }
-    expect(new Set(actual).size).toBe(215);
+    expect(new Set(actual).size).toBe(227);
   });
 });
 
@@ -150,9 +150,9 @@ describe("6, 7 & 8. service-sitemap.xml contains all 58 service/category, 48 ser
     }
   });
 
-  it("service-sitemap.xml contains exactly 108 URLs (10 + 48 + 48 + 2)", async () => {
+  it("service-sitemap.xml contains exactly 120 URLs (10 + 48 + 48 + 2 + 12 training)", async () => {
     const { doc } = await xmlDocFrom(await serviceSitemapGET());
-    expect(locsOf(doc, "url").length).toBe(108);
+    expect(locsOf(doc, "url").length).toBe(120);
   });
 });
 

@@ -19,6 +19,7 @@ import { routes } from "@/config/routes";
  */
 const EXPLICIT_RESERVED_SEGMENTS = [
   "talent-acquisition",
+  "training",
   "api",
   "privacy-policy",
   "terms",
