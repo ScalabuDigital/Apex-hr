@@ -36,7 +36,7 @@ the checklist below is still outstanding.
       length and who answers enquiries
 - [ ] Copy review of all 12 pages; legal review of the HR Management page
       (Employment Rights Act 1996, Equality Act 2010, UK GDPR, Acas Code)
-- [ ] Add the 12 routes to the Master Routes sheet of the master workbook
+- [x] Add the 12 routes to the Master Routes sheet of the master workbook (R1089–R1100)
 
 To take the pages down, set `TRAINING_READY_TO_INDEX = false` in
 `src/config/training.ts`, lower the sitemap count tests by 12 and redeploy.

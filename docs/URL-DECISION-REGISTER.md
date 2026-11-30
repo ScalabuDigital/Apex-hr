@@ -335,7 +335,7 @@ Individual location pages' breadcrumbs now run Home → Locations → [location]
 
 **Reserved segment:** `training` is reserved in `src/config/reserved-slugs.ts` so a WordPress article can never occupy `/training/`.
 
-**Workbook:** these rows still need adding to the Master Routes sheet of `Apex_HR_Master_Sitemap_and_URL_Register.xlsx`.
+**Workbook:** recorded in `Apex_HR_Master_Sitemap_and_URL_Register.xlsx` as Master Routes R1089–R1100 and Decision Register row D-021 (30 November 2026).
 
 ## Redirect implementation checklist
 
