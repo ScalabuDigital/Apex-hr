@@ -310,6 +310,33 @@ Individual location pages' breadcrumbs now run Home → Locations → [location]
 
 **Replacing illustrative records:** when a real, anonymised engagement is approved, set `evidenceBasis: "verified"` and record `proofApproval` evidence before publishing any outcome.
 
+## D-021 — UK training pages (Wave 1)
+
+**Decision (user instruction, 30 November 2026):** Add a `/training/` section to the UK site for corporate training and professional exam preparation, mirroring the Nigeria pages on www.apexhrllc.com. Apex HR offers exam *preparation* only; it is not an approved centre, learning partner or awarding body. Enquiry only: no fees or online payment. CIPD, NEBOSH and IOSH are on hold until their approved-centre rules are checked.
+
+| Page | URL |
+| --- | --- |
+| Training hub | `/training/` |
+| Corporate training | `/training/corporate/` |
+| In-House Leadership & Management Training | `/training/corporate/leadership-and-management-training-in-the-uk/` |
+| HR Management Training for Managers | `/training/corporate/hr-management-training-in-the-uk/` |
+| Project Management Training for Teams | `/training/corporate/project-management-training-in-the-uk/` |
+| Excel & Power BI Training for Teams | `/training/corporate/excel-and-power-bi-training-in-the-uk/` |
+| Exam preparation | `/training/professional/` |
+| SHRM Certification Exam Preparation | `/training/professional/shrm-exam-preparation-in-the-uk/` |
+| ACCA Exam Preparation | `/training/professional/acca-exam-preparation-in-the-uk/` |
+| CIMA Exam Preparation | `/training/professional/cima-exam-preparation-in-the-uk/` |
+| PMP Exam Preparation | `/training/professional/pmp-exam-preparation-in-the-uk/` |
+| PRINCE2 Exam Preparation | `/training/professional/prince2-exam-preparation-in-the-uk/` |
+
+**Route status:** all twelve routes are **Provisional** until the copy is reviewed. They render with `noindex, follow`, stay out of the XML sitemap and are not linked from live pages. Setting `TRAINING_READY_TO_INDEX` in `src/config/training.ts` makes them Confirmed and indexable, and shows a link band on the Learning & Leadership Development, Leadership & Management Training and Learning Strategy service pages.
+
+**Cannibalisation control:** the leadership training page targets *in-house* programmes and links to `/services/leadership-and-management-training-firm-in-the-uk/`, which keeps the broader service intent.
+
+**Reserved segment:** `training` is reserved in `src/config/reserved-slugs.ts` so a WordPress article can never occupy `/training/`.
+
+**Workbook:** these rows still need adding to the Master Routes sheet of `Apex_HR_Master_Sitemap_and_URL_Register.xlsx`.
+
 ## Redirect implementation checklist
 
 - Implement all entries in the workbook's `Redirects` sheet.

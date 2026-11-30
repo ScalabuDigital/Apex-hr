@@ -32,7 +32,8 @@ export type PageType =
   | "caseStudy"
   | "expertsHub"
   | "generalInformation"
-  | "conversionLanding";
+  | "conversionLanding"
+  | "training";
 
 /**
  * Internal editorial workflow state — never rendered to public users.

@@ -332,3 +332,7 @@ The following remain outside the initial build:
 Only Confirmed and Corrected routes may enter the implementation backlog. Redirected routes are implemented only as redirect rules. Provisional routes require their stated approval gates. Future routes require a separate scope decision.
 
 Before deployment, generate navigation, breadcrumbs, canonicals, XML sitemaps, structured data and CMS references from this governed route data rather than duplicating URLs across the codebase.
+
+## 16. Training (added 30 November 2026)
+
+Twelve Provisional routes under `/training/` for corporate training and professional exam preparation: the hub, `/training/corporate/` with four programme pages, and `/training/professional/` with five exam preparation pages. The full list, status rules and controls are in `docs/URL-DECISION-REGISTER.md` D-021 and `docs/TRAINING-UK.md`.
