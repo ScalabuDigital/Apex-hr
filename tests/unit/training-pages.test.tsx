@@ -143,6 +143,26 @@ describe("UK training pages", () => {
     });
   });
 
+  describe("once published", () => {
+    it.runIf(TRAINING_READY_TO_INDEX)("lists every training page in the sitemap and indexes it", () => {
+      const entries = contentManifest.filter((entry) => entry.pageType === "training");
+      expect(entries).toHaveLength(12);
+      expect(entries.every((entry) => entry.indexable && entry.routeStatus === "confirmed")).toBe(true);
+
+      const sitemapUrls = Object.values(getLocalSitemapGroups()).flat().map((entry) => entry.loc);
+      for (const entry of entries) {
+        expect(sitemapUrls.some((url) => url.endsWith(entry.canonicalPath))).toBe(true);
+      }
+      expect(trainingHubMetadata("all").robots).toMatchObject({ index: true });
+    });
+
+    it.runIf(TRAINING_READY_TO_INDEX)("links to the training section from the learning and leadership service pages", () => {
+      const html = renderToString(<TrainingBand serviceSlug="learning-and-leadership-development-firm-in-the-uk" />);
+      expect(html).toContain('href="/training/corporate"');
+      expect(html).toContain('href="/training/professional"');
+    });
+  });
+
   it("never shows the training band on unrelated service pages", () => {
     expect(renderToString(<TrainingBand serviceSlug="executive-search-firm-in-the-uk" />)).toBe("");
   });

@@ -12,10 +12,12 @@ import type { RouteRecord } from "@/types/route";
  * learning partner or awarding body for any qualification named here, so
  * copy must never claim accreditation, approval or official status.
  *
- * Every route stays Provisional, `noindex`, out of the sitemap and unlinked
- * from live pages until `TRAINING_READY_TO_INDEX` is set after review.
+ * Published on 30 November 2026 on the instruction of Scalabu Digital for
+ * Apex HR. Set `TRAINING_READY_TO_INDEX` to false to make every route
+ * Provisional again, add `noindex`, drop them from the sitemap and hide the
+ * links on the service pages.
  */
-export const TRAINING_READY_TO_INDEX = false;
+export const TRAINING_READY_TO_INDEX = true;
 
 const routeStatus: RouteRecord["status"] = TRAINING_READY_TO_INDEX ? "confirmed" : "provisional";
 

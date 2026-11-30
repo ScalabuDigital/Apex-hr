@@ -329,7 +329,7 @@ Individual location pages' breadcrumbs now run Home → Locations → [location]
 | PMP Exam Preparation | `/training/professional/pmp-exam-preparation-in-the-uk/` |
 | PRINCE2 Exam Preparation | `/training/professional/prince2-exam-preparation-in-the-uk/` |
 
-**Route status:** all twelve routes are **Provisional** until the copy is reviewed. They render with `noindex, follow`, stay out of the XML sitemap and are not linked from live pages. Setting `TRAINING_READY_TO_INDEX` in `src/config/training.ts` makes them Confirmed and indexable, and shows a link band on the Learning & Leadership Development, Leadership & Management Training and Learning Strategy service pages.
+**Route status:** published on 30 November 2026 on the user's instruction: all twelve routes are **Confirmed** and indexable, ahead of Apex HR's copy review. Before that they were **Provisional**. They render with `noindex, follow`, stay out of the XML sitemap and are not linked from live pages. Setting `TRAINING_READY_TO_INDEX` in `src/config/training.ts` makes them Confirmed and indexable, and shows a link band on the Learning & Leadership Development, Leadership & Management Training and Learning Strategy service pages.
 
 **Cannibalisation control:** the leadership training page targets *in-house* programmes and links to `/services/leadership-and-management-training-firm-in-the-uk/`, which keeps the broader service intent.
 

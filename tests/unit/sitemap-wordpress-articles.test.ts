@@ -165,12 +165,12 @@ describe("sitemap data — WordPress article entries", () => {
   it("contributes zero article entries (without failing) when WordPress is unavailable", async () => {
     getAllPublishedPostsForSitemap.mockResolvedValueOnce([]);
     const entries = await allEntries();
-    // 215 = the 223 local, indexable manifest entries minus the 8 insight
+    // 227 = the 235 local, indexable manifest entries minus the 8 insight
     // category pages, which are only listed while they have published
     // articles (none do with the default empty category counts mocked
     // here) — see tests/unit/final-consolidated-seo-phase.test.tsx for the
     // authoritative count assertion.
-    expect(entries.length).toBe(215);
+    expect(entries.length).toBe(227);
   });
 
   it("handles an empty WordPress response gracefully", async () => {
