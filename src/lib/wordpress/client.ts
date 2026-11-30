@@ -524,24 +524,56 @@ export async function getRelatedPosts(post: Article, limit: number): Promise<Art
 }
 
 /**
+ * The only post fields the XML sitemap needs: the slug, the modified date
+ * and the featured image (featured media, then Yoast's Open Graph image).
+ * The full `_embed` + content payload is roughly 8–11 MB for ~80 posts,
+ * over Next.js's 2 MB data-cache limit, so it was re-downloaded on every
+ * five-minute sitemap revalidation; this request is about 300 KB.
+ */
+const SITEMAP_POST_FIELDS =
+  "id,slug,status,title,modified,modified_gmt,featured_media,yoast_head_json.og_image,_links.wp:featuredmedia,_embedded";
+
+/** A published article as the sitemap needs it. */
+export type SitemapPost = Pick<Article, "slug" | "modifiedAt" | "featuredImage">;
+
+/**
  * Fetches every published post across all pages, for sitemap generation
  * only (never for slug lookup — see `getPostBySlug`). Bounded to a
  * generous but finite number of pages so a misbehaving upstream can never
- * cause an unbounded loop.
+ * cause an unbounded loop. Without the article body, the image chain skips
+ * its "first image in the content" fallback, so a post with neither
+ * featured media nor a Yoast image is listed without an image entry.
  */
-export async function getAllPublishedPostsForSitemap(): Promise<Article[]> {
+export async function getAllPublishedPostsForSitemap(): Promise<SitemapPost[]> {
   const maxPages = 20;
   const perPage = 100;
-  const all: Article[] = [];
+  const all: SitemapPost[] = [];
 
-  const first = await getPosts({ page: 1, perPage });
-  all.push(...first.posts);
+  for (let page = 1; page <= maxPages; page += 1) {
+    const query = buildQuery({
+      status: "publish",
+      _embed: "wp:featuredmedia",
+      _fields: SITEMAP_POST_FIELDS,
+      orderby: "date",
+      order: "desc",
+      page,
+      per_page: perPage,
+    });
+    const result = await wpFetch<WpRestPost[]>(`/posts?${query}`);
+    if (!result || !Array.isArray(result.data)) break;
 
-  const totalPages = Math.min(first.totalPages, maxPages);
-  for (let page = 2; page <= totalPages; page += 1) {
-    const next = await getPosts({ page, perPage });
-    if (next.posts.length === 0) break;
-    all.push(...next.posts);
+    for (const post of result.data) {
+      if (post.status !== "publish") continue;
+      const title = stripHtmlToPlainText(post.title?.rendered ?? "");
+      all.push({
+        slug: post.slug,
+        modifiedAt: post.modified_gmt ? `${post.modified_gmt}Z` : post.modified,
+        featuredImage: resolveFeaturedImage(post, "", title),
+      });
+    }
+
+    const totalPages = Number(result.headers.get("X-WP-TotalPages") ?? 1);
+    if (!Number.isFinite(totalPages) || page >= Math.min(totalPages, maxPages) || result.data.length === 0) break;
   }
 
   return all;
