@@ -1,4 +1,5 @@
 import { routes } from "@/config/routes";
+import { TRAINING_READY_TO_INDEX, trainingHubs } from "@/config/training";
 import type { CtaConfig, NavItem } from "@/types/navigation";
 
 /**
@@ -14,6 +15,8 @@ import type { CtaConfig, NavItem } from "@/types/navigation";
 export const primaryNavigation: NavItem[] = [
   { route: routes.about },
   { route: routes.services },
+  // Training (D-021) — listed only while the training pages are published.
+  ...(TRAINING_READY_TO_INDEX ? [{ route: trainingHubs.all }] : []),
   { route: routes.partnership },
   { route: routes.sectors },
   { route: routes.forEmployers },
