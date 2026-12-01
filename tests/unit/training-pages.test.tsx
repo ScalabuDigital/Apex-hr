@@ -20,6 +20,7 @@ import { getLocalSitemapGroups } from "@/lib/seo/sitemap-data";
 import { TrainingHubTemplate, TrainingProgrammeTemplate } from "@/components/templates/training-templates";
 import { TrainingBand } from "@/components/sections/training-band";
 import { trainingHubMetadata, trainingProgrammeMetadata } from "@/lib/training-route";
+import { primaryNavigation } from "@/config/navigation";
 
 const CLAIM = /accredit|approved (centre|center|provider|learning partner|training partner)|authori[sz]ed training|official|certified provider|guarantee|pass rate/i;
 const NEGATION = /\bnot\b|\bno\b|n't/i;
@@ -144,6 +145,12 @@ describe("UK training pages", () => {
   });
 
   describe("once published", () => {
+    it.runIf(TRAINING_READY_TO_INDEX)("lists Training in the main menu, straight after Services", () => {
+      const ids = primaryNavigation.map((item) => item.route.id);
+      expect(ids[ids.indexOf("services") + 1]).toBe(trainingHubs.all.id);
+      expect(primaryNavigation.find((item) => item.route.id === trainingHubs.all.id)?.route.path).toBe(trainingHubs.all.path);
+    });
+
     it.runIf(TRAINING_READY_TO_INDEX)("lists every training page in the sitemap and indexes it", () => {
       const entries = contentManifest.filter((entry) => entry.pageType === "training");
       expect(entries).toHaveLength(12);
