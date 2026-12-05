@@ -1,7 +1,8 @@
-import { notFound } from "next/navigation";
+import { cache } from "react";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { isReservedSlug } from "@/config/reserved-slugs";
-import { getPostBySlug, getRelatedPosts } from "@/lib/wordpress";
+import { findRenamedPostSlug, getPostBySlug, getRelatedPosts } from "@/lib/wordpress";
 import { ArticlePageTemplate } from "@/components/templates/article-page-template";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBlogPostingJsonLd, getBreadcrumbJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
@@ -28,7 +29,19 @@ interface PageProps {
  * routing, but a post slug matching a reserved segment (a stale or
  * maliciously chosen slug, for instance) must never be fetched or rendered
  * here regardless — see src/config/reserved-slugs.ts.
+ *
+ * An unknown slug that WordPress knows as a renamed article's old slug
+ * gets a permanent redirect to the current address instead of a 404, so
+ * old links and search results keep working after an editor changes a slug.
  */
+
+/** Runs at most once per request, shared by generateMetadata and the page. */
+const lookUpRenamedSlug = cache(findRenamedPostSlug);
+
+async function redirectIfRenamed(slug: string): Promise<void> {
+  const renamed = await lookUpRenamedSlug(slug);
+  if (renamed && !isReservedSlug(renamed)) permanentRedirect(`/${renamed}/`);
+}
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   if (isReservedSlug(slug)) {
@@ -37,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const article = await getPostBySlug(slug);
   if (!article) {
+    await redirectIfRenamed(slug);
     return buildMetadata({ title: "Not found", path: `/${slug}/`, index: false });
   }
 
@@ -75,7 +89,10 @@ export default async function ArticlePage({ params }: PageProps) {
   if (isReservedSlug(slug)) notFound();
 
   const article = await getPostBySlug(slug);
-  if (!article) notFound();
+  if (!article) {
+    await redirectIfRenamed(slug);
+    notFound();
+  }
 
   const relatedArticles = await getRelatedPosts(article, 3);
 

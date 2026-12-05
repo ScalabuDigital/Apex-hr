@@ -3,14 +3,16 @@ import type { Article } from "@/lib/wordpress";
 
 // vi.mock's factory is hoisted above regular `const` declarations, so the
 // mock functions themselves must come from vi.hoisted() to exist in time.
-const { getPostBySlug, getRelatedPosts } = vi.hoisted(() => ({
+const { getPostBySlug, getRelatedPosts, findRenamedPostSlug } = vi.hoisted(() => ({
   getPostBySlug: vi.fn(),
   getRelatedPosts: vi.fn(),
+  findRenamedPostSlug: vi.fn(async (): Promise<string | null> => null),
 }));
 
 vi.mock("@/lib/wordpress", () => ({
   getPostBySlug,
   getRelatedPosts,
+  findRenamedPostSlug,
 }));
 
 const { default: ArticlePage, generateMetadata } = await import("@/app/[slug]/page");
@@ -50,6 +52,22 @@ describe("app/[slug]/page — root-level article route", () => {
     await expect(
       ArticlePage({ params: Promise.resolve({ slug: "no-such-article" }) }),
     ).rejects.toThrow();
+  });
+
+  it("permanently redirects an article's old slug to its current address", async () => {
+    getPostBySlug.mockResolvedValueOnce(null);
+    findRenamedPostSlug.mockResolvedValueOnce("new-article-slug");
+
+    const error = await ArticlePage({ params: Promise.resolve({ slug: "old-article-slug" }) }).catch((e: unknown) => e);
+    expect(String((error as { digest?: string }).digest)).toMatch(/^NEXT_REDIRECT;replace;\/new-article-slug\/;308;/);
+  });
+
+  it("never redirects to a reserved slug", async () => {
+    getPostBySlug.mockResolvedValueOnce(null);
+    findRenamedPostSlug.mockResolvedValueOnce("about");
+
+    const error = await ArticlePage({ params: Promise.resolve({ slug: "old-about-slug" }) }).catch((e: unknown) => e);
+    expect(String((error as { digest?: string }).digest)).not.toMatch(/NEXT_REDIRECT/);
   });
 
   it("calls notFound() for a reserved slug WITHOUT ever calling the WordPress data layer", async () => {

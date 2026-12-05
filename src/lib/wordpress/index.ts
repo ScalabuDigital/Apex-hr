@@ -13,6 +13,7 @@ export {
   getRecentPosts,
   getRelatedPosts,
   getAllPublishedPostsForSitemap,
+  findRenamedPostSlug,
   normalizeVacancy,
   isVacancyExpired,
   isVacancyOpen,
