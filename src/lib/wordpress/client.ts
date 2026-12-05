@@ -578,3 +578,70 @@ export async function getAllPublishedPostsForSitemap(): Promise<SitemapPost[]> {
 
   return all;
 }
+
+/** Only plain lowercase slugs are looked up; anything else is a genuine 404. */
+const LOOKUP_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** The WordPress origin (CMS host), falling back to the REST API URL's origin. */
+function wordpressOrigin(): string | null {
+  const candidate = wordpressConfig.siteUrl || wordpressConfig.apiUrl;
+  if (!candidate) return null;
+  try {
+    return new URL(candidate).origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Finds the current slug of a WordPress article whose slug was changed.
+ *
+ * WordPress remembers old slugs and 301-redirects them on its own host
+ * (`blog.apexhrllc.co.uk`), but visitors use the root-level Next.js route,
+ * so an old link would otherwise 404. This asks WordPress where the old
+ * address goes and accepts the answer only when:
+ *
+ * - WordPress answers with a redirect to a single-segment path on its own host;
+ * - the new slug is not merely the old one extended — WordPress also "guesses"
+ *   redirects for unknown addresses by prefix match (`/fractional-hr/` →
+ *   `/fractional-hr-director-cost-warwickshire/`), and those must stay 404s;
+ * - the destination is a published post.
+ *
+ * Returns the new slug, or `null` for any other outcome (including failures).
+ */
+export async function findRenamedPostSlug(slug: string): Promise<string | null> {
+  const origin = wordpressOrigin();
+  if (!origin || !LOOKUP_SLUG_PATTERN.test(slug)) return null;
+
+  let location: string | null;
+  try {
+    const response = await fetch(`${origin}/${slug}/`, {
+      method: "HEAD",
+      redirect: "manual",
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (response.status !== 301 && response.status !== 308) return null;
+    location = response.headers.get("location");
+  } catch (error) {
+    console.error("[wordpress] renamed-slug lookup failed", error);
+    return null;
+  }
+  if (!location) return null;
+
+  let target: URL;
+  try {
+    target = new URL(location, origin);
+  } catch {
+    return null;
+  }
+  if (target.origin !== origin) return null;
+
+  const match = /^\/([^/]+)\/?$/.exec(target.pathname);
+  const newSlug = match?.[1];
+  if (!newSlug || !LOOKUP_SLUG_PATTERN.test(newSlug)) return null;
+  if (newSlug === slug || newSlug.startsWith(`${slug}-`)) return null;
+
+  const post = await getPostBySlug(newSlug);
+  return post ? post.slug : null;
+}
