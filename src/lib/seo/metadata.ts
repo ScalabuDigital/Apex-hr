@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "@/config/site";
+import { hreflangFor } from "@/lib/seo/hreflang";
 
 interface BuildMetadataOptions {
   /**
@@ -95,6 +96,7 @@ export function buildMetadata({
   ogImagePath = DEFAULT_OG_IMAGE_PATH,
 }: BuildMetadataOptions): Metadata {
   const canonical = absoluteUrl(path);
+  const languages = hreflangFor(path);
   const { text: titleText, value: titleValue } = fitTitle(title);
   const fittedDescription = description ? fitDescription(description) : description;
   const ogImage = {
@@ -109,6 +111,8 @@ export function buildMetadata({
     description: fittedDescription,
     alternates: {
       canonical,
+      // UK/global page pairs only — see src/lib/seo/hreflang.ts.
+      ...(languages ? { languages } : {}),
     },
     robots: {
       index,

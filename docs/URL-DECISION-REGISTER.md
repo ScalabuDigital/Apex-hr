@@ -337,6 +337,23 @@ Individual location pages' breadcrumbs now run Home → Locations → [location]
 
 **Workbook:** recorded in `Apex_HR_Master_Sitemap_and_URL_Register.xlsx` as Master Routes R1089–R1100 and Decision Register row D-021 (30 November 2026).
 
+## D-022 — hreflang between the UK and global sites
+
+**Decision (user instruction, 8 December 2026):** Link equivalent pages on www.apexhrllc.co.uk and www.apexhrllc.com with reciprocal hreflang, following the SEO audit finding that the two sites' service pages share 86–91% of their text with no signal that they are regional versions of each other.
+
+| Language tag | Points to |
+| --- | --- |
+| `en-GB` | The UK page (www.apexhrllc.co.uk) |
+| `en`, `x-default` | The global page (www.apexhrllc.com) |
+
+Paired pages (93): the homepage, `/services/`, `/sector/`, `/about/`, `/contact/`, `/for-employers/`, `/for-candidates/`, every service and service family (`/services/{name}-firm-in-the-uk/` ↔ `/services/{name}-firm/`) and every sector (`/sector/hr-company-for-{name}-in-the-uk/` ↔ `/sector/hr-company-for-{name}/`).
+
+Not paired, because there is no genuine equivalent: UK city pages and service-in-city pages, jobs, insights and articles, training, and the privacy policy.
+
+Canonicals are unchanged: each site's pages stay self-canonical. Implementation: `src/lib/seo/hreflang.ts` on each site, applied in `buildMetadata`. The global site keeps its country clusters (`en-NG`, `en-US`, …); `en-GB` is added only on its global pages, never on country pages, so every cross-site link is reciprocal.
+
+**Check:** `npm run check:hreflang` (`scripts/check-hreflang-pairs.mjs`) reads both live sitemaps and fails if any pair points at a missing, redirected, noindex or non-canonical page, or lacks its return link. Run it after renaming, removing or hiding a service, family or sector on either site.
+
 ## Redirect implementation checklist
 
 - Implement all entries in the workbook's `Redirects` sheet.

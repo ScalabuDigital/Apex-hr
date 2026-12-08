@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "content:audit": "vitest run tests/unit/content-audit.test.ts tests/unit/redirects.test.ts"
+    "content:audit": "vitest run tests/unit/content-audit.test.ts tests/unit/redirects.test.ts",
+    "check:hreflang": "node scripts/check-hreflang-pairs.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
