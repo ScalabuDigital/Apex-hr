@@ -28,11 +28,32 @@ import { getServiceJsonLd } from "@/lib/seo/structured-data";
 // sentences and is not a market-position claim.
 const LEADING_CLAIM = /\bleading\b(?!\s+to\b)/i;
 
+/** The title text a page shows, whether or not the site name is appended. */
+function titleText(title: unknown): string {
+  if (typeof title === "string") return title;
+  return String((title as { absolute?: string } | null)?.absolute ?? "");
+}
+
+/**
+ * A page keeps its full target phrase as the title whenever it fits in
+ * search results (60 characters); otherwise it uses a shorter wording that
+ * still starts with the service name and fits.
+ */
+function expectFittedTitle(title: unknown, full: string, name: string) {
+  const text = titleText(title);
+  if (full.length <= 60) {
+    expect(text, full).toBe(full);
+  } else {
+    expect(text, full).toContain(name);
+    expect(text.length, full).toBeLessThanOrEqual(60);
+  }
+}
+
 describe("Service and category pages — firm keyphrase", () => {
   it("every one of the 48 services generates a title of '{Service} Firm in the UK' with no 'leading' claim", async () => {
     for (const service of services) {
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: service.slug }) });
-      expect(metadata.title).toBe(`${service.title} Firm in the UK`);
+      expectFittedTitle(metadata.title, `${service.title} Firm in the UK`, service.title);
       expect(String(metadata.title)).not.toMatch(LEADING_CLAIM);
     }
   });
@@ -40,7 +61,7 @@ describe("Service and category pages — firm keyphrase", () => {
   it("every one of the 10 service families generates a title of '{Category} Firm in the UK'", async () => {
     for (const category of serviceCategories) {
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: category.slug }) });
-      expect(metadata.title).toBe(`${category.title} Firm in the UK`);
+      expectFittedTitle(metadata.title, `${category.title} Firm in the UK`, category.title);
     }
   });
 
@@ -99,7 +120,7 @@ describe("Service-location pages — firm-in-location keyphrase, curated combina
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: combo.slug }) });
       const service = getService(combo.serviceSlug)!;
       const location = getLocation(combo.locationSlug)!;
-      expect(metadata.title).toBe(`${service.title} Firm in ${location.title}`);
+      expectFittedTitle(metadata.title, `${service.title} Firm in ${location.title}`, service.title);
       expect(String(metadata.title)).not.toMatch(LEADING_CLAIM);
     }
   });

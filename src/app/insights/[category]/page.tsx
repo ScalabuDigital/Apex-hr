@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: Pick<PageProps, "params">): P
   const { category: slug } = await params;
   const category = getInsightCategory(slug);
   return buildMetadata({
-    title: category ? `${category.title} Insights` : "Insight Category",
-    description: category?.summary,
+    title: category ? `${category.title} Insights for UK Employers` : "Insight Category",
+    description: category?.metaDescription,
     path: `/insights/${slug}/`,
     index: routes.insights.readyToIndex,
   });

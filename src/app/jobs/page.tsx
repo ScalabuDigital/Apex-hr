@@ -5,7 +5,7 @@ import { routes } from "@/config/routes";
 import { filterVacancies, getOpenVacancies, type VacancyQuery } from "@/lib/wordpress";
 
 export const metadata = buildMetadata({
-  title: "Apex HR Job Board",
+  title: "Job Board: UK & International Vacancies",
   description: jobsPageContent.lead,
   path: routes.jobs.path,
   index: routes.jobs.readyToIndex,

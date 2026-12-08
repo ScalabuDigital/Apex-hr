@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/link-button";
 import { routes } from "@/config/routes";
 import { absoluteUrl } from "@/config/site";
 import { getVacancyBySlug, getOpenVacancies, isVacancyOpen } from "@/lib/wordpress";
+import { vacancyTitleOptions } from "@/lib/seo/vacancy-title";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbJsonLd, getJobPostingJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import type { RouteRecord } from "@/types/route";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: VacancyPageProps): Promise<Me
 
   const open = isVacancyOpen(vacancy);
   const metadata = buildMetadata({
-    title: vacancy.seoTitle || vacancy.title,
+    title: vacancy.seoTitle || vacancyTitleOptions(vacancy.title, vacancy.location),
     description: vacancy.metaDescription || vacancy.summary || undefined,
     path: `/jobs/${vacancy.slug}/`,
     index: open,
