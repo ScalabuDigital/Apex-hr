@@ -880,7 +880,7 @@ export const serviceContent: ServiceContent[] = [
   {
     slug: "retained-hr-services-firm-in-the-uk",
     categorySlug: "outsourced-hr-services-firm-in-the-uk",
-    metaDescription: "Apex HR is a retained HR services firm giving UK employers ongoing advisory access to policy, compliance and employee-relations support without an in-house team.",
+    metaDescription: "Apex HR is a retained HR services firm giving UK employers ongoing access to policy, compliance and employee-relations advice without an in-house team.",
     primaryKeyword: "retained HR services",
     heroSummary: "Ongoing HR support and advice, so your business always has someone to call when a people issue comes up.",
     employerChallenge:
@@ -2133,7 +2133,7 @@ export const serviceContent: ServiceContent[] = [
   {
     slug: "employment-tribunal-hr-support-firm-in-the-uk",
     categorySlug: "employment-law-and-employee-relations-firm-in-the-uk",
-    metaDescription: "Apex HR is an employment tribunal HR support firm helping UK employers coordinate records and internal processes alongside appointed legal advisers where applicable.",
+    metaDescription: "Apex HR is an employment tribunal HR support firm helping UK employers prepare records and internal processes alongside their appointed legal advisers.",
     primaryKeyword: "employment tribunal HR support",
     heroSummary: "HR process and evidence support for employers responding to an employment tribunal claim, working alongside your legal representation.",
     employerChallenge:
@@ -2307,7 +2307,7 @@ export const serviceContent: ServiceContent[] = [
   {
     slug: "skilled-worker-sponsorship-hr-support-firm-in-the-uk",
     categorySlug: "employment-law-and-employee-relations-firm-in-the-uk",
-    metaDescription: "Apex HR is a Skilled Worker sponsorship HR firm helping UK employers manage the HR process for the UK Skilled Worker route, working alongside qualified immigration advisers.",
+    metaDescription: "Apex HR is a Skilled Worker sponsorship HR firm helping UK employers manage the HR side of sponsorship, alongside qualified immigration advisers.",
     primaryKeyword: "skilled worker sponsorship HR support",
     heroSummary: "HR-side process support for employers sponsoring international talent, working alongside qualified immigration advisers.",
     employerChallenge:
@@ -2417,7 +2417,7 @@ export const serviceContent: ServiceContent[] = [
   {
     slug: "change-management-firm-in-the-uk",
     categorySlug: "organisation-development-and-change-management-firm-in-the-uk",
-    metaDescription: "Apex HR is a change management firm helping UK employers plan the people side of organisational change through clear communication, engagement and adoption planning.",
+    metaDescription: "Apex HR is a change management firm helping UK employers plan the people side of change through clear communication, engagement and adoption.",
     primaryKeyword: "change management",
     heroSummary: "Practical change management support, helping you plan the people side of organisational change through clear communication, engagement and adoption planning.",
     employerChallenge:

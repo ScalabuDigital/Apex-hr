@@ -113,5 +113,13 @@ export function getChildServicesForCategoryCombo(combo: CategoryLocationCombo): 
  * right, on top of the CLAUDE.md section 9 doorway-page concern).
  */
 export function buildComboMetaDescription(baseDescription: string, locationTitle: string, region: string): string {
-  return `${baseDescription} Serving employers in ${locationTitle} and the wider ${region}.`;
+  // Name the location inside the main sentence ("UK employers" becomes
+  // "employers in Leeds") so it survives when the description is shortened
+  // to fit search results, then add the regional line only if it still fits.
+  const localised = baseDescription
+    .replace(/\bUK (small businesses|businesses|employers)\b/, `$1 in ${locationTitle}`)
+    .replace(/\bfor UK\b/, `for ${locationTitle}`);
+  const withLocation = localised.includes(locationTitle) ? localised : `${locationTitle}: ${localised}`;
+  const withRegion = `${withLocation} Serving ${locationTitle} and the wider ${region}.`;
+  return withRegion.length <= 160 ? withRegion : withLocation;
 }

@@ -24,7 +24,7 @@ import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact Apex HR: HR & Recruitment Support",
   description: contactPageContent.lead,
   path: routes.contact.path,
   index: routes.contact.readyToIndex,

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { isReservedSlug } from "@/config/reserved-slugs";
 import { findRenamedPostSlug, getPostBySlug, getRelatedPosts } from "@/lib/wordpress";
 import { ArticlePageTemplate } from "@/components/templates/article-page-template";
-import { buildMetadata } from "@/lib/seo/metadata";
+import { buildMetadata, titleWithShortForm } from "@/lib/seo/metadata";
 import { getBlogPostingJsonLd, getBreadcrumbJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import { routes } from "@/config/routes";
 import type { RouteRecord } from "@/types/route";
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = article.seo.description || article.excerpt || undefined;
 
   const base = buildMetadata({
-    title,
+    title: titleWithShortForm(title),
     description,
     path: `/${slug}/`,
     // Deliberately never reads yoast_head_json's own robots/noindex

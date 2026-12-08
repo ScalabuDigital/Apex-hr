@@ -22,6 +22,8 @@ export interface InsightCategoryItem {
   slug: string;
   title: string;
   summary: string;
+  /** Search-result description; longer than the on-page summary. */
+  metaDescription: string;
   wordpressCategorySlugs: readonly string[];
 }
 
@@ -30,18 +32,24 @@ export const insightCategories: InsightCategoryItem[] = [
     slug: "organisation-development",
     title: "Organisation Development",
     summary: "Structuring, restructuring and developing organisations through change.",
+    metaDescription:
+      "Guides for UK employers on organisation design, restructuring, redundancy and managing change well, from the Apex HR team.",
     wordpressCategorySlugs: ["redundancy-restructuring-support-in-uk"],
   },
   {
     slug: "learning-development",
     title: "Learning & Development",
     summary: "Building leadership and workforce capability.",
+    metaDescription:
+      "Articles for UK employers on leadership development, management capability and building skills across the workforce.",
     wordpressCategorySlugs: ["hr-leadership-in-uk"],
   },
   {
     slug: "performance-talent",
     title: "Performance & Talent",
     summary: "Performance management, succession and talent decisions.",
+    metaDescription:
+      "Guides for UK employers on recruitment, performance management, succession planning and making better talent decisions.",
     wordpressCategorySlugs: [
       "talent-management-in-uk",
       "recruitment-talent-management-in-uk",
@@ -56,6 +64,8 @@ export const insightCategories: InsightCategoryItem[] = [
     slug: "reward",
     title: "Reward",
     summary: "Pay, benefits and reward strategy.",
+    metaDescription:
+      "Articles for UK employers on pay, payroll, benefits and reward strategy, including how to stay compliant and competitive.",
     wordpressCategorySlugs: [
       "payroll-advisory-in-uk",
       "payroll-services-in-uk",
@@ -66,18 +76,24 @@ export const insightCategories: InsightCategoryItem[] = [
     slug: "employee-experience",
     title: "Employee Experience",
     summary: "Engagement, wellbeing and the employee journey.",
+    metaDescription:
+      "Articles for UK employers on engagement, wellbeing and the employee journey, from onboarding to exit.",
     wordpressCategorySlugs: [],
   },
   {
     slug: "hr-technology",
     title: "HR Technology",
     summary: "HR systems, analytics and digital transformation.",
+    metaDescription:
+      "Guides for UK employers on HR systems, people analytics and digital HR transformation.",
     wordpressCategorySlugs: [],
   },
   {
     slug: "workforce-strategy",
     title: "Workforce Strategy",
     summary: "Strategic workforce planning and organisational design.",
+    metaDescription:
+      "Guides for UK employers on workforce planning, contract and permanent staffing, and organising teams for growth.",
     wordpressCategorySlugs: [
       "workforce-management-in-uk",
       "contract-staffing-in-uk",
@@ -88,6 +104,8 @@ export const insightCategories: InsightCategoryItem[] = [
     slug: "people-strategy",
     title: "People Strategy",
     summary: "Connecting HR priorities to business strategy.",
+    metaDescription:
+      "Articles for UK employers on people strategy, HR consulting and fractional HR leadership that supports business growth.",
     wordpressCategorySlugs: [
       "people-strategy-in-uk",
       "business-growth-in-uk",

@@ -292,21 +292,21 @@ describe("Preliminary metadata corrections (Batch 6E1)", () => {
     // against the current wording rather than the retired phrasing.
     const content = serviceContent.find((c) => c.slug === "skilled-worker-sponsorship-hr-support-firm-in-the-uk")!;
     expect(content.metaDescription).not.toMatch(/sponsoring skilled worker visas/i);
-    expect(content.metaDescription).toMatch(/UK Skilled Worker route/);
+    expect(content.metaDescription).toMatch(/Skilled Worker sponsorship/);
     expect(content.metaDescription).toMatch(/qualified immigration advisers/i);
   });
 
   it("Employment Tribunal HR Support no longer presumes legal representation has already been appointed", () => {
     const content = serviceContent.find((c) => c.slug === "employment-tribunal-hr-support-firm-in-the-uk")!;
     expect(content.metaDescription).not.toMatch(/working alongside legal representation/i);
-    expect(content.metaDescription).toMatch(/appointed legal advisers where applicable/i);
+    expect(content.metaDescription).toMatch(/their appointed legal advisers/i);
   });
 
   it("Change Management no longer claims an unverifiable comparative 'less disruption' outcome in metadata or hero copy", () => {
     const content = serviceContent.find((c) => c.slug === "change-management-firm-in-the-uk")!;
     expect(content.metaDescription).not.toMatch(/less disruption/i);
     expect(content.heroSummary).not.toMatch(/less disruption/i);
-    expect(content.metaDescription).toMatch(/communication, engagement and adoption planning/i);
+    expect(content.metaDescription).toMatch(/communication, engagement and adoption/i);
   });
 
   it("Change Management has zero service-location combinations, so the metadata/hero fix cannot affect any location page", () => {
@@ -369,7 +369,7 @@ describe("Salary Benchmarking — location-page regression protection", () => {
     }
   });
 
-  it("every Salary Benchmarking combo's meta description is the corrected base description plus a unique location clause", () => {
+  it("every Salary Benchmarking combo's meta description names its location, fits search results and is unique", () => {
     const combos = serviceLocationCombos.filter((c) => c.serviceSlug === "salary-benchmarking-firm-in-the-uk");
     const descriptions = new Set<string>();
     for (const combo of combos) {
@@ -377,7 +377,8 @@ describe("Salary Benchmarking — location-page regression protection", () => {
       const locationInfo = locationContent.find((l) => l.slug === combo.locationSlug);
       if (!location || !locationInfo) continue;
       const description = buildComboMetaDescription(content.metaDescription, location.title, locationInfo.region);
-      expect(description).toContain(content.metaDescription);
+      expect(description).toContain(location.title);
+      expect(description.length).toBeLessThanOrEqual(160);
       expect(description).not.toMatch(/\bcompetitive\b|\bfair\b/i);
       descriptions.add(description);
     }

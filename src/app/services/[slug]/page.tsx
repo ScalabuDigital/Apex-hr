@@ -40,6 +40,16 @@ export function generateStaticParams() {
   ].map((entry) => ({ slug: entry.slug }));
 }
 
+/**
+ * Title wordings for a service page, longest first: the page's target
+ * phrase ("… Firm in the UK"), then shorter forms used only when the
+ * longer one would be cut off in search results (see fitTitle).
+ */
+function serviceTitleOptions(name: string, place: string): string[] {
+  const short = place === "the UK" ? "UK" : place;
+  return [`${name} Firm in ${place}`, `${name} Services ${short}`, `${name} ${short}`, name];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = getServiceCategory(slug);
@@ -48,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (category) {
     const content = serviceCategoryContent.find((entry) => entry.slug === slug);
     return buildMetadata({
-      title: `${category.title} Firm in the UK`,
+      title: serviceTitleOptions(category.title, "the UK"),
       description: content?.metaDescription ?? content?.summary,
       path: `/services/${slug}/`,
       index: routes.services.readyToIndex,
@@ -58,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (service) {
     const content = serviceContent.find((entry) => entry.slug === slug);
     return buildMetadata({
-      title: `${service.title} Firm in the UK`,
+      title: serviceTitleOptions(service.title, "the UK"),
       description: content?.metaDescription,
       path: `/services/${slug}/`,
       index: routes.services.readyToIndex,
@@ -74,7 +84,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       const entity = getService(combo.serviceSlug);
       const content = serviceContent.find((entry) => entry.slug === combo.serviceSlug);
       return buildMetadata({
-        title: entity ? `${entity.title} Firm in ${locationTitle}` : "Service",
+        title: entity ? serviceTitleOptions(entity.title, locationTitle) : "Service",
         description:
           content && locationInfo
             ? buildComboMetaDescription(content.metaDescription, locationTitle, locationInfo.region)
@@ -86,7 +96,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const entity = getServiceCategory(combo.categorySlug);
     const content = serviceCategoryContent.find((entry) => entry.slug === combo.categorySlug);
     return buildMetadata({
-      title: entity ? `${entity.title} in ${locationTitle}` : "Service",
+      title: entity ? [`${entity.title} in ${locationTitle}`, `${entity.title} ${locationTitle}`, entity.title] : "Service",
       description:
         content && locationInfo
           ? buildComboMetaDescription(content.summary, locationTitle, locationInfo.region)

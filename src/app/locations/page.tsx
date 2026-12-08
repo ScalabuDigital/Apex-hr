@@ -17,7 +17,7 @@ const HUB_DESCRIPTION =
   "Apex HR supports employers with HR and recruitment services across 16 UK locations, including remote and hybrid teams, from its London base.";
 
 export const metadata = buildMetadata({
-  title: "Locations We Support",
+  title: "HR & Recruitment Support Across the UK",
   description: HUB_DESCRIPTION,
   path: routes.locations.path,
   index: routes.locations.readyToIndex,

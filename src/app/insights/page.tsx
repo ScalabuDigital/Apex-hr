@@ -14,8 +14,9 @@ import { routes } from "@/config/routes";
 import { getBreadcrumbJsonLd, getCollectionPageJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 
 export const metadata = buildMetadata({
-  title: "Insights",
-  description: "HR and workforce insights from Apex HR, organised by topic.",
+  title: "HR Insights & Guides for UK Employers",
+  description:
+    "Practical HR, recruitment and workforce guides for UK employers from Apex HR, covering people strategy, reward, talent, compliance and more.",
   path: routes.insights.path,
   index: routes.insights.readyToIndex,
 });

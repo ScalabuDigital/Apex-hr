@@ -11,7 +11,7 @@ import {
 } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";
 import { TrainingHubTemplate, TrainingProgrammeTemplate } from "@/components/templates/training-templates";
-import { buildMetadata } from "@/lib/seo/metadata";
+import { buildMetadata, titleWithShortForm } from "@/lib/seo/metadata";
 import { getBreadcrumbJsonLd, getFaqPageJsonLd, getServiceJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import { routes } from "@/config/routes";
 import type { RouteRecord } from "@/types/route";
@@ -31,7 +31,7 @@ function hubTrail(id: HubId): RouteRecord[] {
 export function trainingHubMetadata(id: HubId): Metadata {
   const hub = getTrainingHubContent(id);
   return buildMetadata({
-    title: hub.metaTitle,
+    title: titleWithShortForm(hub.metaTitle),
     description: hub.metaDescription,
     path: trainingHubs[id].path,
     index: TRAINING_READY_TO_INDEX,
@@ -68,7 +68,7 @@ export function trainingProgrammeMetadata(audience: TrainingAudience, slug: stri
   const resolved = resolveProgramme(audience, slug);
   if (!resolved) return buildMetadata({ title: "Not found", path: `${trainingHubs[audience].path}${slug}/`, index: false });
   return buildMetadata({
-    title: resolved.content.metaTitle,
+    title: titleWithShortForm(resolved.content.metaTitle),
     description: resolved.content.metaDescription,
     path: trainingProgrammePath(resolved.programme),
     index: TRAINING_READY_TO_INDEX,

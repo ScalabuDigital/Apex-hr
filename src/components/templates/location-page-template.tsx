@@ -26,6 +26,7 @@ import { sectorImages } from "@/lib/sector-images";
 import { routes } from "@/config/routes";
 import type { RouteRecord } from "@/types/route";
 import type { LocationContent } from "@/content/locations-data";
+import { locationLocalContent } from "@/content/locations-local-data";
 import { getLocation } from "@/config/locations";
 import { getService } from "@/config/services";
 import { getSector } from "@/config/sectors";
@@ -100,6 +101,7 @@ const whyApexPoints = [
 export function buildLocationFaqs(title: string, location: LocationContent) {
   return [
     ...location.faqs,
+    ...(locationLocalContent[location.slug]?.faqs ?? []),
     {
       id: "business-types",
       question: `What types of businesses do you work with in ${title}?`,
@@ -128,6 +130,7 @@ export function LocationPageTemplate({ title, breadcrumbTrail, location }: Locat
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   const locationFaqs = buildLocationFaqs(title, location);
+  const priorities = locationLocalContent[location.slug]?.priorities ?? [];
 
   return (
     <div className="bg-surface-page">
@@ -200,6 +203,25 @@ export function LocationPageTemplate({ title, breadcrumbTrail, location }: Locat
           region={location.region}
           localContext={location.localContext}
         />
+      )}
+
+      {priorities.length > 0 && (
+        <section aria-labelledby="local-priorities" className="border-y border-border-subtle bg-surface-card p-8 sm:p-10 lg:p-14">
+          <RevealHeading>
+            <SectionKicker tone="light">{`Employers in ${title}`}</SectionKicker>
+            <h2 id="local-priorities" className="mt-4 max-w-2xl font-display text-h1 font-bold text-navy">
+              {`Hiring and HR priorities in ${title}`}
+            </h2>
+          </RevealHeading>
+          <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {priorities.map((priority) => (
+              <StaggerItem key={priority.title} className="rounded-md border border-border-subtle bg-surface-page p-6">
+                <h3 className="font-display text-h4 font-bold text-navy">{priority.title}</h3>
+                <p className="mt-2 text-body text-text-secondary">{priority.detail}</p>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </section>
       )}
 
       {relatedServices.length > 0 && (

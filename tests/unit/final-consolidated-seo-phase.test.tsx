@@ -1,3 +1,4 @@
+import { locationLocalContent } from "@/content/locations-local-data";
 import { describe, expect, it } from "vitest";
 import { render, within } from "@testing-library/react";
 import { getServicesByCategory, getService, services, serviceCategories } from "@/config/services";
@@ -348,7 +349,7 @@ describe("Individual location pages — schema and FAQ safeguards", () => {
   it("buildLocationFaqs produces the exact FAQ set the template renders, for every location", () => {
     for (const location of locationContent) {
       const faqs = buildLocationFaqs(location.slug, location);
-      expect(faqs.length).toBe(location.faqs.length + 3);
+      expect(faqs.length).toBe(location.faqs.length + (locationLocalContent[location.slug]?.faqs.length ?? 0) + 3);
       expect(faqs.slice(0, location.faqs.length)).toEqual(location.faqs);
     }
   });
