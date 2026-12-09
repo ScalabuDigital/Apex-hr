@@ -1367,7 +1367,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Permanent recruitment, executive search or contract staffing?",
           paragraphs: [
-            "Permanent recruitment suits most ongoing roles. Senior or confidential appointments are better served by [executive search](/services/executive-search-firm-in-the-uk/); time-limited needs by [contract staffing](/services/contract-staffing-firm-in-the-uk/); and planned entry-level intakes by [graduate schemes and early careers design](/services/graduate-schemes-and-early-careers-design-firm-in-the-uk/). Our guide to [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing/) compares the two in more detail, and the [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm-in-the-uk/) overview shows how they fit together.",
+            "Permanent recruitment suits most ongoing roles. Senior or confidential appointments are better served by [executive search](/services/executive-search-firm-in-the-uk/); time-limited needs by [contract staffing](/services/contract-staffing-firm-in-the-uk/); and planned entry-level intakes by [graduate schemes and early careers design](/services/graduate-schemes-and-early-careers-design-firm-in-the-uk/). Our guide to [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing-key-differences-for-uk-employers/) compares the two in more detail, and the [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm-in-the-uk/) overview shows how they fit together.",
           ],
         },
       ],
@@ -1377,7 +1377,7 @@ export const serviceContent: ServiceContent[] = [
         title: "Permanent recruitment solutions: how the hiring process works in the UK",
         path: "/permanent-recruitment-solutions-how-the-hiring-process-works-in-the-uk/",
       },
-      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing/" },
+      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing-key-differences-for-uk-employers/" },
     ],
     legalReviewRequired: true,
   },
@@ -1593,7 +1593,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "When contract staffing makes sense",
           paragraphs: [
-            "Common reasons include project delivery that needs specialist skills, cover for parental leave or long-term absence, seasonal or uncertain demand, interim leadership during a restructure or permanent search, and testing a new role before committing to it. Our article on [when to use contract staffing](/when-to-use-contract-staffing/) looks at the benefits and risks in more detail.",
+            "Common reasons include project delivery that needs specialist skills, cover for parental leave or long-term absence, seasonal or uncertain demand, interim leadership during a restructure or permanent search, and testing a new role before committing to it. Our article on [when to use contract staffing](/when-should-a-business-use-contract-staffing/) looks at the benefits and risks in more detail.",
           ],
         },
         {
@@ -1623,14 +1623,14 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Contract staffing vs permanent staffing",
           paragraphs: [
-            "Contract staffing trades a higher day rate for speed, flexibility and no long-term commitment; permanent hiring builds lasting capability and knowledge. Read our comparison of [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing/), or see [permanent recruitment](/services/permanent-recruitment-firm-in-the-uk/) and the wider [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm-in-the-uk/) services.",
+            "Contract staffing trades a higher day rate for speed, flexibility and no long-term commitment; permanent hiring builds lasting capability and knowledge. Read our comparison of [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing-key-differences-for-uk-employers/), or see [permanent recruitment](/services/permanent-recruitment-firm-in-the-uk/) and the wider [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm-in-the-uk/) services.",
           ],
         },
       ],
     },
     relatedInsights: [
-      { title: "When to use contract staffing: benefits and risks", path: "/when-to-use-contract-staffing/" },
-      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing/" },
+      { title: "When to use contract staffing: benefits and risks", path: "/when-should-a-business-use-contract-staffing/" },
+      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing-key-differences-for-uk-employers/" },
     ],
     legalReviewRequired: true,
   },
