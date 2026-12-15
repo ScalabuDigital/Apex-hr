@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Apex HR Vacancies
- * Description: Vacancy publishing fields and a public, read-only REST API for the Apex HR website.
- * Version: 1.2.2
+ * Description: Vacancy publishing fields, a public read-only vacancy API, private job applications and website enquiries for the Apex HR websites.
+ * Version: 1.3.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Apex HR
@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/applications.php';
+require_once __DIR__ . '/enquiries.php';
 
 /**
  * Return the metadata configuration used by the editor and REST API.
