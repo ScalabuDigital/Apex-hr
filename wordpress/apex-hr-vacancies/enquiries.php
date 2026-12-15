@@ -293,10 +293,7 @@ function apex_hr_enquiries_rest_submit( $request ) {
 
 	$enquiry_id = (int) $wpdb->insert_id;
 	$admin_url  = add_query_arg( array( 'page' => 'apex-hr-enquiries', 'enquiry_id' => $enquiry_id ), admin_url( 'admin.php' ) );
-	$recipient  = sanitize_email( (string) get_option( APEX_HR_APPLICATIONS_RECIPIENT_OPTION, APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT ) );
-	if ( ! is_email( $recipient ) ) {
-		$recipient = APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT;
-	}
+	$recipient  = apex_hr_applications_notification_recipients();
 
 	$lines = array(
 		'Reason: ' . $purposes[ $values['purpose'] ],

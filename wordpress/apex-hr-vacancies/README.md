@@ -1,6 +1,6 @@
 # Apex HR Vacancies
 
-A small, self-contained WordPress plugin for managing Apex HR vacancies and private job applications. Version 1.3.0 registers the `vacancy` post type, provides a details metabox, registers vacancy metadata with the REST API, limits anonymous REST vacancy responses to published posts, accepts authenticated Next.js application submissions, and saves website contact and training enquiries (Vacancies → Website Enquiries), emailing each one to the application notification recipient.
+A small, self-contained WordPress plugin for managing Apex HR vacancies and private job applications. Version 1.3.1 registers the `vacancy` post type, provides a details metabox, registers vacancy metadata with the REST API, limits anonymous REST vacancy responses to published posts, accepts authenticated Next.js application submissions, and saves website contact and training enquiries (Vacancies → Website Enquiries), emailing each one to the notification recipients.
 
 ## Requirements
 
@@ -106,7 +106,7 @@ Only PDF, DOC and DOCX files up to 5 MB are accepted. The endpoint checks file e
 
 ### Notifications and migration boundary
 
-**Vacancies → Application Settings** stores the internal notification recipient through the WordPress Settings API. It defaults to `bilkis@apexhrllc.co.uk` and administrators may change it. After a successful database insert, the plugin sends a plain-text `wp_mail()` notification including candidate/contact details, vacancy details, UUID, source attribution and a protected admin link. The candidate email is used as Reply-To. Mail failure does not delete the application; notification status is set to `Failed` with a safe error description. Configure WordPress SMTP for reliable delivery; this plugin does not implement an external SMTP provider.
+**Vacancies → Application Settings** stores the internal notification recipients through the WordPress Settings API: one or more addresses separated by commas, used for both job applications and website enquiries. It defaults to `bilkis@apexhrllc.co.uk` and administrators may change it. After a successful database insert, the plugin sends a plain-text `wp_mail()` notification including candidate/contact details, vacancy details, UUID, source attribution and a protected admin link. The candidate email is used as Reply-To. Mail failure does not delete the application; notification status is set to `Failed` with a safe error description. Configure WordPress SMTP for reliable delivery; this plugin does not implement an external SMTP provider.
 
 The active Next.js submission route forwards to WordPress. Supabase application code, migrations, packages and environment variables are deliberately retained until end-to-end staging has passed and removal is approved. Do not delete or disable those remaining items as part of this plugin release.
 
