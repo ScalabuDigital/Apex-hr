@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useState, type ChangeEvent, type FormEvent } from "react";
+import Link from "next/link";
 import { Send } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { TurnstileControl } from "@/components/jobs/turnstile-control";
+import { postEnquiry } from "@/features/enquiries/client";
 import { cn } from "@/lib/utils";
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
 
-const MAX_CV_SIZE_BYTES = 10 * 1024 * 1024;
+const MAX_CV_SIZE_BYTES = 5 * 1024 * 1024;
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const ACCEPTED_CV_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
 type PurposeId = "hiring" | "hr-support" | "candidate";
@@ -50,21 +53,14 @@ const inputClasses =
  * change the default topic, show/hide the Company field, and swap or hide
  * the Role field's label — "Role you are hiring for" for I need to hire,
  * "Role you are applying for" for I'm a candidate, hidden entirely for I
- * need HR support, where neither framing fits), but there is no backend,
- * CRM adapter or server validation anywhere in this codebase yet — the
- * real submission pipeline described in CLAUDE.md section 13 is later
- * phase work. Rather than faking a "your enquiry has been sent" success
- * state with nowhere for the data to go, submitting composes a real
- * mailto: to Apex HR's confirmed address and tells the visitor exactly
- * what just happened, so the form stays honest and still useful.
+ * need HR support, where neither framing fits).
  *
- * The "I'm a candidate" purpose additionally shows a CV upload field.
- * A mailto: link cannot carry a file attachment, so the selected file is
- * never silently dropped: its name is included in the emailed body and the
- * confirmation message explicitly tells the candidate to attach the file
- * themselves before sending, once a real upload pipeline (CLAUDE.md
- * section 13/20 — private storage, signed URLs, server-side validation)
- * exists.
+ * Submitting posts the enquiry to /api/enquiries/, which checks Turnstile
+ * and forwards it to the WordPress plugin; the plugin saves it and emails
+ * Apex HR. The visitor's own email app is never involved. A candidate's
+ * optional CV travels with the enquiry and is stored privately. The
+ * Turnstile check loads only once the visitor starts filling the form in,
+ * because this form is embedded on many pages.
  *
  * The form's fields reveal progressively from top to bottom on first
  * scroll into view (StaggerContainer/StaggerItem, site-wide "Layered Rise
@@ -76,7 +72,13 @@ const inputClasses =
 export function ContactEnquiryForm() {
   const [purposeId, setPurposeId] = useState<PurposeId>("hiring");
   const [topic, setTopic] = useState(purposeOptions[0].defaultTopic);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ kind: "sent" | "error"; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const [idempotencyKey, setIdempotencyKey] = useState<string | null>(null);
+  const verifyTurnstile = useCallback((token: string) => setTurnstileToken(token), []);
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [cvError, setCvError] = useState<string | null>(null);
 
@@ -113,7 +115,7 @@ export function ContactEnquiryForm() {
     }
     if (file.size > MAX_CV_SIZE_BYTES) {
       setCvFile(null);
-      setCvError("That file is larger than 10MB. Please upload a smaller file.");
+      setCvError("That file is larger than 5 MB. Please upload a smaller file.");
       event.target.value = "";
       return;
     }
@@ -122,44 +124,61 @@ export function ContactEnquiryForm() {
     setCvError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const role = String(data.get("role") ?? "").trim();
-    const company = showCompany ? String(data.get("company") ?? "").trim() : "";
-    const email = String(data.get("email") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
-    const whatsapp = String(data.get("whatsapp") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    if (sending) return;
+    setStatus(null);
+    if (!turnstileToken) {
+      setStatus({ kind: "error", text: "Please complete the security check, then press Send again." });
+      return;
+    }
 
-    const bodyLines = [
-      `Reason for enquiry: ${activePurpose.legendReason}`,
-      `Topic: ${topic}`,
-      `Name: ${name}`,
-      role && `Role: ${role}`,
-      company && `Company: ${company}`,
-      `Email: ${email}`,
-      phone && `Phone: ${phone}`,
-      whatsapp && `WhatsApp: ${whatsapp}`,
-      showCvUpload && cvFile && `CV file to attach: ${cvFile.name}`,
-      "",
-      message,
-    ].filter((line): line is string => Boolean(line));
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const submissionKey = idempotencyKey ?? crypto.randomUUID();
+    if (!idempotencyKey) setIdempotencyKey(submissionKey);
 
-    const subject = `Website enquiry: ${topic}`;
-    const mailto = `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    const body = new FormData();
+    body.set("purpose", purposeId);
+    body.set("topic", topic);
+    for (const field of ["name", "email", "phone", "whatsapp", "message", "website"]) {
+      body.set(field, String(data.get(field) ?? "").trim());
+    }
+    body.set("role", roleField ? String(data.get("role") ?? "").trim() : "");
+    body.set("company", showCompany ? String(data.get("company") ?? "").trim() : "");
+    if (showCvUpload && cvFile) body.set("cv", cvFile, cvFile.name);
+    body.set("privacyConsent", data.get("privacyConsent") === "true" ? "true" : "false");
+    body.set("turnstileToken", turnstileToken);
+    body.set("idempotencyKey", submissionKey);
 
-    window.location.href = mailto;
-    setStatus(
-      showCvUpload && cvFile
-        ? `Your email app should now open with this enquiry addressed to Apex HR. Please attach ${cvFile.name} to that email yourself before sending. It can't be attached automatically. If your email app doesn't open, email ${siteConfig.contactEmail} directly and attach your CV there.`
-        : `Your email app should now open with this enquiry addressed to Apex HR. If it doesn't open, email ${siteConfig.contactEmail} directly.`,
-    );
+    setSending(true);
+    try {
+      const result = await postEnquiry(body);
+      if (!result.ok) {
+        setStatus({ kind: "error", text: result.message });
+        // A Turnstile token is single-use, so ask for a fresh check before retrying.
+        setTurnstileToken("");
+        setTurnstileKey((key) => key + 1);
+        return;
+      }
+      setStatus({ kind: "sent", text: "Thank you. Your enquiry has been sent to Apex HR, and we'll reply by email." });
+      form.reset();
+      selectPurpose(activePurpose);
+      setCvFile(null);
+      setIdempotencyKey(null);
+      setTurnstileToken("");
+      setTurnstileKey((key) => key + 1);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-md border border-border-subtle bg-surface-card p-6 sm:p-8">
+    <form
+      onSubmit={handleSubmit}
+      onFocusCapture={() => setEngaged(true)}
+      className="rounded-md border border-border-subtle bg-surface-card p-6 sm:p-8"
+    >
       <StaggerContainer className="flex flex-col gap-6">
       <StaggerItem as="fieldset" className="flex flex-col gap-3">
         <legend className="text-body-lg font-semibold text-navy">I&apos;m contacting Apex HR because&hellip;</legend>
@@ -236,8 +255,7 @@ export function ContactEnquiryForm() {
               )}
             />
             <p id="contact-cv-hint" className="text-small text-text-secondary">
-              PDF, DOC or DOCX, up to 10MB. A mailto link can&apos;t attach files automatically, so
-              we&apos;ll remind you to attach it yourself before sending.
+              PDF, DOC or DOCX, up to 5 MB. It is sent with your enquiry and stored privately.
             </p>
             {cvError && (
               <p role="alert" className="text-small text-error">
@@ -310,24 +328,49 @@ export function ContactEnquiryForm() {
 
       <StaggerItem as="div">
         <label className="flex items-start gap-3 text-small text-text-secondary">
-          <input type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-navy" />
-          <span>I agree that Apex HR may use these details to respond to my enquiry in line with its privacy policy.</span>
+          <input type="checkbox" name="privacyConsent" value="true" required className="mt-1 h-4 w-4 shrink-0 accent-navy" />
+          <span>
+            I agree that Apex HR may use these details to respond to my enquiry in line with its{" "}
+            <Link href="/privacy-policy/" className="font-semibold text-navy underline underline-offset-4">
+              privacy policy
+            </Link>
+            .
+          </span>
         </label>
       </StaggerItem>
+
+      {engaged && (
+        <div>
+          <TurnstileControl key={turnstileKey} siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />
+        </div>
+      )}
+
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <StaggerItem as="div">
         <button
           type="submit"
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 text-body font-bold text-navy transition-transform duration-(--duration-fast) hover:scale-[1.02]"
+          disabled={sending}
+          className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-6 py-3 text-body font-bold text-navy transition-transform duration-(--duration-fast) hover:scale-[1.02] disabled:cursor-wait disabled:opacity-70"
         >
-          Send my enquiry
+          {sending ? "Sending…" : "Send my enquiry"}
           <Send aria-hidden="true" className="h-4 w-4" />
         </button>
       </StaggerItem>
       </StaggerContainer>
 
-      <div aria-live="polite" className="min-h-6 text-small text-text-secondary">
-        {status}
+      <div aria-live="polite" className="mt-4 min-h-6">
+        {status && (
+          <p
+            role={status.kind === "error" ? "alert" : "status"}
+            className={cn("text-body", status.kind === "error" ? "text-error" : "font-semibold text-navy")}
+          >
+            {status.text}
+          </p>
+        )}
       </div>
     </form>
   );

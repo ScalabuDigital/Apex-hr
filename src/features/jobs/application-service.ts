@@ -131,7 +131,7 @@ function parseSubmission(formData: FormData): ApplicationSubmission {
   };
 }
 
-async function verifyTurnstile(token: string, ipAddress: string): Promise<void> {
+export async function verifyTurnstile(token: string, ipAddress: string): Promise<void> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
     throw new ApplicationServiceError("service-unavailable", 503, "Applications are temporarily unavailable. Please try again later.");
@@ -186,7 +186,7 @@ async function verifyTurnstile(token: string, ipAddress: string): Promise<void> 
   }
 }
 
-function getWordPressEndpoint(): { url: URL; username: string; password: string } {
+export function getWordPressEndpoint(): { url: URL; username: string; password: string } {
   const endpoint = process.env.WORDPRESS_APPLICATIONS_API_URL;
   const username = process.env.WORDPRESS_APPLICATIONS_USERNAME;
   const password = process.env.WORDPRESS_APPLICATIONS_APP_PASSWORD;
