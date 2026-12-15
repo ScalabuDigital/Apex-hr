@@ -733,10 +733,7 @@ function apex_hr_applications_rest_submit( $request ) {
 		array( 'page' => 'apex-hr-applications', 'application_id' => $application_id ),
 		admin_url( 'admin.php' )
 	);
-	$recipient = sanitize_email( (string) get_option( APEX_HR_APPLICATIONS_RECIPIENT_OPTION, APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT ) );
-	if ( ! is_email( $recipient ) ) {
-		$recipient = APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT;
-	}
+	$recipient = apex_hr_applications_notification_recipients();
 	$submitted_date = gmdate( 'Y-m-d H:i:s', strtotime( $created_at . ' UTC' ) ) . ' UTC';
 	$email_lines    = array(
 		'Candidate: ' . trim( $values['firstName'] . ' ' . $values['lastName'] ),
@@ -884,19 +881,47 @@ function apex_hr_applications_register_settings() {
  * @return string
  */
 function apex_hr_applications_sanitize_recipient( $value ) {
-	$email = is_scalar( $value ) ? sanitize_email( (string) $value ) : '';
-	if ( is_email( $email ) ) {
-		return $email;
+	$emails = apex_hr_applications_parse_recipients( is_scalar( $value ) ? (string) $value : '' );
+	if ( null !== $emails && ! empty( $emails ) ) {
+		return implode( ', ', $emails );
 	}
 
 	add_settings_error(
 		APEX_HR_APPLICATIONS_RECIPIENT_OPTION,
 		'apex_hr_invalid_notification_recipient',
-		__( 'Enter a valid notification email address. The previous value has been retained.', 'apex-hr-vacancies' ),
+		__( 'Enter one or more valid email addresses, separated by commas. The previous value has been retained.', 'apex-hr-vacancies' ),
 		'error'
 	);
 
 	return get_option( APEX_HR_APPLICATIONS_RECIPIENT_OPTION, APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT );
+}
+
+/**
+ * Split a comma-, semicolon- or space-separated list of email addresses.
+ *
+ * @param string $value Raw list.
+ * @return string[]|null Unique valid addresses, or null if any entry is invalid.
+ */
+function apex_hr_applications_parse_recipients( $value ) {
+	$emails = array();
+	foreach ( preg_split( '/[\s,;]+/', (string) $value, -1, PREG_SPLIT_NO_EMPTY ) as $part ) {
+		$email = sanitize_email( $part );
+		if ( ! is_email( $email ) ) {
+			return null;
+		}
+		$emails[ strtolower( $email ) ] = $email;
+	}
+	return array_values( $emails );
+}
+
+/**
+ * Everyone who receives new application and enquiry notifications.
+ *
+ * @return string[]
+ */
+function apex_hr_applications_notification_recipients() {
+	$emails = apex_hr_applications_parse_recipients( (string) get_option( APEX_HR_APPLICATIONS_RECIPIENT_OPTION, APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT ) );
+	return ( null !== $emails && ! empty( $emails ) ) ? $emails : array( APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT );
 }
 
 /**
@@ -906,8 +931,8 @@ function apex_hr_applications_sanitize_recipient( $value ) {
  */
 function apex_hr_applications_render_recipient_field() {
 	$value = get_option( APEX_HR_APPLICATIONS_RECIPIENT_OPTION, APEX_HR_APPLICATIONS_DEFAULT_RECIPIENT );
-	echo '<input class="regular-text" type="email" id="' . esc_attr( APEX_HR_APPLICATIONS_RECIPIENT_OPTION ) . '" name="' . esc_attr( APEX_HR_APPLICATIONS_RECIPIENT_OPTION ) . '" value="' . esc_attr( $value ) . '" required />';
-	echo '<p class="description">' . esc_html__( 'New applications are sent to this recipient by WordPress. Configure the site SMTP service for reliable delivery.', 'apex-hr-vacancies' ) . '</p>';
+	echo '<input class="large-text" type="text" id="' . esc_attr( APEX_HR_APPLICATIONS_RECIPIENT_OPTION ) . '" name="' . esc_attr( APEX_HR_APPLICATIONS_RECIPIENT_OPTION ) . '" value="' . esc_attr( $value ) . '" required />';
+	echo '<p class="description">' . esc_html__( 'New job applications and website enquiries are emailed to every address here. Separate addresses with commas. Configure the site SMTP service for reliable delivery.', 'apex-hr-vacancies' ) . '</p>';
 }
 
 /**

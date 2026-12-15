@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Apex HR Vacancies
  * Description: Vacancy publishing fields, a public read-only vacancy API, private job applications and website enquiries for the Apex HR websites.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Apex HR
