@@ -12,12 +12,12 @@ import { talentRoleContent } from "@/content/talent-roles-data";
 import {
   aboutPageContent,
   contactPageContent,
-  findTalentPageContent,
   forCandidatesPageContent,
   forEmployersPageContent,
   jobsPageContent,
   talentPoolPageContent,
 } from "@/content/supporting-pages-data";
+import { findTalentPageContent } from "@/content/find-talent";
 import { privacyPolicyLead } from "@/content/privacy-policy-data";
 import { trainingHubs, trainingProgrammePath, trainingProgrammeRoute, trainingProgrammes } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";

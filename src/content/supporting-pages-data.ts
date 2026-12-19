@@ -160,29 +160,6 @@ export const forCandidatesPageContent: InfoPageContent = {
   primaryCta: { label: "Job Board", href: routes.jobs.path },
 };
 
-export const findTalentPageContent: InfoPageContent = {
-  kicker: "Find Talent",
-  heading: "Tell us about your hiring need",
-  lead: "Share a few details about the role and an Apex HR advisor will follow up to discuss how we can help.",
-  sections: [
-    {
-      heading: "What we'll ask",
-      list: [
-        "The role, location and employment type",
-        "Seniority, timeline and any specific requirements",
-        "Your company and the best way to reach you",
-      ],
-    },
-    {
-      heading: "What happens after you submit",
-      body: "An Apex HR advisor reviews your enquiry and follows up to discuss the role and the right way to support your hiring need, whether that's recruitment, RPO or a related HR service.",
-    },
-  ],
-  faqs: [
-    { id: "timeline", question: "How quickly will someone respond?", answer: "An advisor follows up as soon as practical after reviewing your enquiry; specific response times are not guaranteed on this page." },
-  ],
-};
-
 export const jobsPageContent: InfoPageContent = {
   kicker: "Jobs",
   heading: "Apex HR Job Board",
