@@ -187,7 +187,7 @@ flowchart TD
 ├── /contact/
 ├── /for-employers/
 ├── /for-candidates/
-├── /find-talent/                                  [noindex]
+├── /find-talent/
 ├── /jobs/                                          [noindex]
 ├── /talent-pool/                                   [noindex]
 ├── /experts/                                       [noindex]
@@ -337,7 +337,7 @@ All tables use the required columns: **Page name | Relative URL | Page type | Pa
 | Contact | `/contact/` | Core | Home | Static | `src/app/contact/page.tsx` | Indexable | Implemented |
 | For Employers | `/for-employers/` | Employer landing | Home | Static | `src/app/for-employers/page.tsx` | Indexable | Implemented |
 | For Candidates | `/for-candidates/` | Candidate landing | Home | Static | `src/app/for-candidates/page.tsx` | Indexable | Implemented |
-| Find Talent | `/find-talent/` | Conversion landing | For Employers | Static | `src/app/find-talent/page.tsx` | Noindex | Implemented |
+| Find Talent | `/find-talent/` | Conversion landing | For Employers | Static | `src/app/find-talent/page.tsx` | Index | Implemented |
 | Jobs | `/jobs/` | Conversion landing | For Candidates | Static | `src/app/jobs/page.tsx` | Noindex | Implemented |
 | Talent Pool | `/talent-pool/` | Conversion landing | For Candidates | Static | `src/app/talent-pool/page.tsx` | Noindex | Implemented |
 | Insights hub | `/insights/` | Content hub | Home | Static | `src/app/insights/page.tsx` | Noindex | Implemented |
@@ -480,7 +480,7 @@ The three legacy misspellings (`nothingham`, `worchester`, `standfordshire`) are
 | Page | Relative URL | Audience | Indexing status | Source |
 | --- | --- | --- | --- | --- |
 | For Employers | `/for-employers/` | Employer | Indexable | `src/app/for-employers/page.tsx` |
-| Find Talent | `/find-talent/` | Employer | Noindex | `src/app/find-talent/page.tsx` |
+| Find Talent | `/find-talent/` | Employer | Index | `src/app/find-talent/page.tsx` |
 | Contact | `/contact/` | Both | Indexable | `src/app/contact/page.tsx` |
 | For Candidates | `/for-candidates/` | Candidate | Indexable | `src/app/for-candidates/page.tsx` |
 | Jobs | `/jobs/` | Candidate | Noindex | `src/app/jobs/page.tsx` |
@@ -645,11 +645,11 @@ Every page always prepends Home. Typical trails:
 
 ### 7.1 Public pages (indexable)
 
-211 pages: Home, Services hub + 10 families + 48 children, Sectors hub + 17 sectors, Locations hub + 16 locations, 48 service-location + 2 category-location pages, 62 talent-acquisition roles, About, Contact, For Employers, For Candidates.
+212 pages: Home, Services hub + 10 families + 48 children, Sectors hub + 17 sectors, Locations hub + 16 locations, 48 service-location + 2 category-location pages, 62 talent-acquisition roles, About, Contact, For Employers, Find Talent, For Candidates.
 
-### 7.2 Noindex or provisional pages (15)
+### 7.2 Noindex or provisional pages (14)
 
-`/find-talent/`, `/jobs/`, `/talent-pool/`, `/experts/`, `/insights/`, its 8 categories, `/resources/`, `/case-study/`.
+`/jobs/`, `/talent-pool/`, `/experts/`, `/insights/`, its 8 categories, `/resources/`, `/case-study/`.
 
 ### 7.3 Redirect-only routes (116)
 

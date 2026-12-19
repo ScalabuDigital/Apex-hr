@@ -354,6 +354,10 @@ Canonicals are unchanged: each site's pages stay self-canonical. Implementation:
 
 **Check:** `npm run check:hreflang` (`scripts/check-hreflang-pairs.mjs`) reads both live sitemaps and fails if any pair points at a missing, redirected, noindex or non-canonical page, or lacks its return link. Run it after renaming, removing or hiding a service, family or sector on either site.
 
+## D-023 — Find Talent confirmed and indexable
+
+**Decision (user instruction, 19 December 2026):** `/find-talent/` moves from Provisional to Confirmed on both www.apexhrllc.co.uk and www.apexhrllc.com, now that the page has its own hiring form and content. It is indexable, listed in the XML sitemap, and joins the paired pages linked by `en-GB` / `en` / `x-default` hreflang. The CRM destination is still undecided; briefs are saved in WordPress in the meantime.
+
 ## Redirect implementation checklist
 
 - Implement all entries in the workbook's `Redirects` sheet.
@@ -374,7 +378,7 @@ The structural conflicts requested for this round are resolved. The following ro
 - Published vacancy details and applications, subject to current vacancy data and operational integrations.
 - Future ATS selection and migration; the WordPress vacancy adapter remains the current source until that decision is made.
 - Talent Pool.
-- Find Talent fallback page and CRM destination.
+- CRM destination for Find Talent briefs.
 - Experts and profile routes.
 - Reports, events and webinars.
 - Individual insight routes; individual case-study routes (illustrative records exist but stay noindex — D-020).

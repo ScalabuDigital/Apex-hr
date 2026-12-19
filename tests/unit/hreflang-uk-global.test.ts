@@ -17,7 +17,7 @@ describe("UK ↔ global hreflang (D-022)", () => {
   });
 
   it("pairs the shared hub pages at the same path", () => {
-    for (const path of ["/", "/services/", "/sector/", "/about/", "/contact/", "/for-employers/", "/for-candidates/"]) {
+    for (const path of ["/", "/services/", "/sector/", "/about/", "/contact/", "/for-employers/", "/for-candidates/", "/find-talent/"]) {
       expect(globalEquivalentPath(path)).toBe(path);
     }
   });
