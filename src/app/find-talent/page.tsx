@@ -1,5 +1,5 @@
-import { InfoPageTemplate } from "@/components/templates/info-page-template";
-import { findTalentPageContent } from "@/content/supporting-pages-data";
+import { FindTalentTemplate } from "@/components/templates/find-talent-template";
+import { findTalentPageContent } from "@/content/find-talent";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { routes } from "@/config/routes";
 
@@ -10,11 +10,7 @@ export const metadata = buildMetadata({
   index: routes.findTalent.readyToIndex,
 });
 
-/**
- * Accessible fallback route for the Find Talent CTA. The four-step form
- * (CLAUDE.md section 13) remains a later phase — this page exists so the
- * global CTA always resolves to a real, crawlable destination.
- */
+/** Find Talent page: the four-step hiring form plus supporting content (CLAUDE.md section 13). */
 export default function FindTalentPage() {
-  return <InfoPageTemplate breadcrumbTrail={[routes.findTalent]} content={findTalentPageContent} />;
+  return <FindTalentTemplate content={findTalentPageContent} />;
 }
