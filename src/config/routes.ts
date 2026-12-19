@@ -107,8 +107,8 @@ export const routes = {
     id: "find-talent",
     label: "Find Talent",
     path: "/find-talent/",
-    status: "provisional",
-    readyToIndex: false,
+    status: "confirmed",
+    readyToIndex: true,
   },
   // insights/resources/caseStudies: the routes and their URLs are approved
   // (status stays "confirmed"), but per this file's own documented rule

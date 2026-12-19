@@ -24,7 +24,7 @@ export type HreflangMap = Record<string, string>;
 export const GLOBAL_SITE_URL = "https://www.apexhrllc.com";
 
 /** Hub pages that exist with the same intent and path on both sites. */
-const SHARED_PATHS = new Set(["/", "/services/", "/sector/", "/about/", "/contact/", "/for-employers/", "/for-candidates/"]);
+const SHARED_PATHS = new Set(["/", "/services/", "/sector/", "/about/", "/contact/", "/for-employers/", "/for-candidates/", "/find-talent/"]);
 
 /** The global site's equivalent of a UK path, or null when there is none. */
 export function globalEquivalentPath(path: string): string | null {
