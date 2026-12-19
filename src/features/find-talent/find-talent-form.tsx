@@ -144,7 +144,12 @@ export function FindTalentForm({ copy }: { copy: FindTalentFormCopy }) {
 
   // Focus the new step's heading so keyboard and screen-reader users follow the change.
   useEffect(() => {
-    if (moved.current) headingRef.current?.focus();
+    const heading = headingRef.current;
+    if (!moved.current || !heading) return;
+    heading.focus({ preventScroll: true });
+    // Steps differ in height, so the browser's own smooth scroll can stop short of the heading.
+    const { top } = heading.getBoundingClientRect();
+    if (top < 96 || top > window.innerHeight / 2) heading.scrollIntoView?.({ block: "start", behavior: "instant" });
   }, [step, sent]);
 
   function goTo(next: number) {
