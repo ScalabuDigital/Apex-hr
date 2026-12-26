@@ -64,8 +64,8 @@ describe("6. Production domain is .co.uk", () => {
 });
 
 describe("7. the public business email uses the Apex HR contact address", () => {
-  it("siteConfig.contactEmail is hello@apexhrllc.com (general contact)", () => {
-    expect(siteConfig.contactEmail).toBe("hello@apexhrllc.com");
+  it("siteConfig.contactEmail is info@apexhrllc.com (general contact)", () => {
+    expect(siteConfig.contactEmail).toBe("info@apexhrllc.com");
   });
 
   it("the rendered page uses the configured address as a real mailto link", () => {
