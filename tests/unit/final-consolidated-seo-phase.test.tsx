@@ -276,8 +276,8 @@ describe("Route inventory and sitemap", () => {
     }
   });
 
-  it("116 redirect rules exist and none point to a sitemap URL as a competing duplicate source", async () => {
-    expect(redirectRules.length).toBe(116);
+  it("117 redirect rules exist and none point to a sitemap URL as a competing duplicate source", async () => {
+    expect(redirectRules.length).toBe(117);
     const entries = flattenSitemapGroups(await getSitemapGroups());
     const sitemapPaths = new Set(entries.map((e) => new URL(e.loc).pathname));
     for (const rule of redirectRules) {

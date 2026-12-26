@@ -358,6 +358,10 @@ Canonicals are unchanged: each site's pages stay self-canonical. Implementation:
 
 **Decision (user instruction, 19 December 2026):** `/find-talent/` moves from Provisional to Confirmed on both www.apexhrllc.co.uk and www.apexhrllc.com, now that the page has its own hiring form and content. It is indexable, listed in the XML sitemap, and joins the paired pages linked by `en-GB` / `en` / `x-default` hreflang. The CRM destination is still undecided; briefs are saved in WordPress in the meantime.
 
+## D-024 — Redirect a retired small-business HR article address
+
+**Decision (user instruction, 26 December 2026):** Permanently redirect `/15-small-business-hr-support-companies-uk/` to `/15-small-business-hr-support-companies-in-the-uk/`. Google Search Console still shows the old address, it returned a 404, and WordPress has no record of it, so the automatic renamed-article lookup cannot resolve it. Implementation: `src/config/redirects.ts`.
+
 ## Redirect implementation checklist
 
 - Implement all entries in the workbook's `Redirects` sheet.

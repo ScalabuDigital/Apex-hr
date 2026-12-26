@@ -262,8 +262,8 @@ describe("8 & 9. Sitemap contains only new canonical service/sector URLs; old UR
 });
 
 describe("10. No new old-URL-to-new-URL redirect was created for this rename", () => {
-  it("keeps exactly 116 redirect rules (the pre-rename baseline; none added, none removed)", () => {
-    expect(redirectRules.length).toBe(116);
+  it("keeps exactly 117 redirect rules (the pre-rename baseline of 116 plus the D-024 article redirect)", () => {
+    expect(redirectRules.length).toBe(117);
   });
 
   it("has no redirect rule whose source and destination are both current, renamed service/sector/category slugs (which would indicate a rename-only redirect)", () => {

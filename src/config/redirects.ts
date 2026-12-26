@@ -18,6 +18,11 @@
  * do curate two services in the same category (Outsourced HR Services in
  * Worcester, Recruitment & Talent Acquisition in Liverpool) keep their
  * category-location pages live and are not redirected.
+ *
+ * One Insights article rule was added under D-024. Renamed articles are
+ * normally resolved through WordPress's own old-slug memory
+ * (`findRenamedPostSlug`); list one here only when WordPress has no record
+ * of the old address and it would otherwise 404.
  */
 
 export interface RedirectRule {
@@ -146,4 +151,5 @@ export const redirectRules: RedirectRule[] = [
   { source: "/services/recruitment-talent-acquisition-leicester/", destination: "/services/permanent-recruitment-firm-in-the-uk-leicester/", reason: "Category-location page redirected to its single child service-location page to resolve cannibalisation between Recruitment & Talent Acquisition and Permanent Recruitment (SEO audit Phase 2 Batch 3, docs/URL-DECISION-REGISTER.md D-015)" },
   { source: "/services/outsourced-hr-services-leicester/", destination: "/services/hr-compliance-audit-firm-in-the-uk-leicester/", reason: "Category-location page redirected to its single child service-location page to resolve cannibalisation between Outsourced HR Services and HR Compliance Audit (SEO audit Phase 2 Batch 3, docs/URL-DECISION-REGISTER.md D-015)" },
   { source: "/services/strategic-hr-and-workforce-advisory-leicester/", destination: "/services/strategic-workforce-planning-firm-in-the-uk-leicester/", reason: "Category-location page redirected to its single child service-location page to resolve cannibalisation between Strategic HR & Workforce Advisory and Strategic Workforce Planning (SEO audit Phase 2 Batch 3, docs/URL-DECISION-REGISTER.md D-015)" },
+  { source: "/15-small-business-hr-support-companies-uk/", destination: "/15-small-business-hr-support-companies-in-the-uk/", reason: "Old article address seen in Google Search Console that WordPress no longer recognises (docs/URL-DECISION-REGISTER.md D-024)" },
 ];

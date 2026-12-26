@@ -2,8 +2,13 @@ import { describe, expect, it } from "vitest";
 import { redirectRules } from "@/config/redirects";
 
 describe("redirect registry", () => {
-  it("contains the full 72-rule master-workbook registry plus the 44 Batch 3 category-location redirects", () => {
-    expect(redirectRules.length).toBe(116);
+  it("contains the full 72-rule master-workbook registry plus the 44 Batch 3 category-location redirects and 1 article redirect", () => {
+    expect(redirectRules.length).toBe(117);
+  });
+
+  it("sends the retired small-business HR article address to the live article (D-024)", () => {
+    const rule = redirectRules.find((entry) => entry.source === "/15-small-business-hr-support-companies-uk/");
+    expect(rule?.destination).toBe("/15-small-business-hr-support-companies-in-the-uk/");
   });
 
   it("has no duplicate source URLs", () => {
