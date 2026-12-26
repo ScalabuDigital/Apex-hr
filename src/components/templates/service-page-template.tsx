@@ -52,8 +52,9 @@ interface ServicePageTemplateProps {
  * - "Our delivery approach" keeps deliveryApproach as a static numbered
  *   timeline rather than an interactive picker, since each step is one
  *   sentence, not a title/description pair.
- * Sections 13-15 (case study / expert / insight) still render an honest
- * empty state when no genuine, approved content exists yet. Each section
+ * The case study and insight cards still render an honest empty state when
+ * no genuine, approved content exists yet. No expert card is shown until
+ * approved practitioner profiles exist. Each section
  * is a full-width band with no side margin (per later user instruction;
  * previously a single rounded cream "page shell" card inset from the
  * browser edges).
@@ -393,16 +394,13 @@ export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEm
             <RevealHeading>
               <SectionKicker tone="light">Still deciding</SectionKicker>
             </RevealHeading>
-            <StaggerContainer className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <StaggerContainer className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
               <StaggerItem>
                 {closestCaseStudy ? (
                   <CaseStudyCard caseStudy={toCaseStudyPreview(closestCaseStudy)} />
                 ) : (
                   <EmptyEditorialState message="A relevant case study will appear here once verified evidence is approved." />
                 )}
-              </StaggerItem>
-              <StaggerItem>
-                <EmptyEditorialState message="A relevant Apex expert will appear here once an approved profile exists." />
               </StaggerItem>
               <StaggerItem>
                 {service.relatedInsights && service.relatedInsights.length > 0 ? (

@@ -57,14 +57,13 @@ export const footerNavigation = {
   ] satisfies NavItem[],
   // SEO audit Phase 3 Batch 4 corrective pass: Insights and Resources are
   // only listed once their route's readyToIndex is true — see the same
-  // rationale on primaryNavigation above. Experts is unaffected here
-  // (out of this correction's authorised scope) despite carrying the same
-  // readyToIndex: false status.
+  // rationale on primaryNavigation above. Experts follows the same rule, so
+  // the link returns once approved profiles make the page ready.
   company: [
     { route: routes.about },
     ...(routes.insights.readyToIndex ? [{ route: routes.insights }] : []),
     ...(routes.resources.readyToIndex ? [{ route: routes.resources }] : []),
-    { route: routes.experts },
+    ...(routes.experts.readyToIndex ? [{ route: routes.experts }] : []),
     { route: routes.locations },
     { route: routes.contact },
     // Added per explicit later user instruction (Privacy Policy
