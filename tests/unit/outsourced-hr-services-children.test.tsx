@@ -121,7 +121,8 @@ describe("Outsourced HR Services children — catalogue integrity", () => {
     const offenders: string[] = [];
     for (const slug of APPROVED_SIX) {
       const content = serviceContent.find((c) => c.slug === slug)!;
-      const allText = JSON.stringify(content);
+      // Article addresses are fixed by WordPress; only visible wording follows the house spelling.
+      const allText = JSON.stringify(content).replace(/"path":"[^"]*"|\]\([^)]*\)/g, "");
       if (AMERICAN_ADVISOR.test(allText)) offenders.push(slug);
     }
     expect(offenders).toEqual([]);

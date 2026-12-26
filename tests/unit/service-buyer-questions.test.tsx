@@ -7,7 +7,7 @@ import { ServicePageTemplate } from "@/components/templates/service-page-templat
 import { routes } from "@/config/routes";
 
 /** Pages extended to answer buyer questions found in Google Search Console (December 2026). */
-const GUIDE_PAGES = ["hr-compliance-audit-firm-in-the-uk", "employee-handbooks-and-hr-policies-firm-in-the-uk"];
+const GUIDE_PAGES = ["hr-compliance-audit-firm-in-the-uk", "employee-handbooks-and-hr-policies-firm-in-the-uk", "payroll-advisory-firm-in-the-uk", "retained-hr-services-firm-in-the-uk"];
 
 /** Insight articles verified live (HTTP 200) on 26 December 2026. */
 const VERIFIED_INSIGHT_PATHS = new Set([
@@ -16,9 +16,15 @@ const VERIFIED_INSIGHT_PATHS = new Set([
   "/what-should-employee-handbook-include-uk/",
   "/essential-hr-policies-uk-employers/",
   "/updating-your-employee-handbook-process-timeline-and-cost/",
+  "/what-does-a-payroll-advisor-do-uk/",
+  "/payroll-advisory-vs-payroll-outsourcing/",
+  "/top-payroll-advisory-consultants-uk/",
+  "/what-are-retained-hr-services-uk/",
+  "/retained-hr-services-vs-ad-hoc-hr-consultancy-in-london/",
+  "/top-15-retained-hr-service-providers-in-the-uk/",
 ]);
 
-const OFFICIAL_HOSTS = new Set(["www.gov.uk", "www.acas.org.uk", "www.hse.gov.uk"]);
+const OFFICIAL_HOSTS = new Set(["www.gov.uk", "www.acas.org.uk", "www.hse.gov.uk", "www.thepensionsregulator.gov.uk"]);
 const PROMISE = /\bguarantee(d|s)?\b|\brisk-free\b|\b100%\b|£\d|\bleading\b|award-winning|accredited by/i;
 
 const contentFor = (slug: string) => serviceContent.find((c) => c.slug === slug)!;
@@ -35,7 +41,7 @@ describe("Service pages — buyer questions", () => {
         const ok = service
           ? Boolean(getService(service) ?? getServiceCategory(service))
           : href.startsWith("/")
-            ? VERIFIED_INSIGHT_PATHS.has(href)
+            ? VERIFIED_INSIGHT_PATHS.has(href) || href === "/partnership/"
             : OFFICIAL_HOSTS.has(new URL(href).hostname);
         if (!ok) failures.push(href);
       }

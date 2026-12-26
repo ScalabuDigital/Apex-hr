@@ -933,6 +933,77 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "Retained HR Services gives you ongoing access to HR expertise without employing HR staff directly. It suits businesses that don't yet need, or can't yet justify, a full in-house HR function.",
       },
+      {
+        id: "small-business-retainer",
+        question: "Is retained HR suitable for a small business?",
+        answer:
+          "Yes. It is often used by smaller employers that have regular HR questions but do not need a full-time HR manager. The scope can be adjusted as the business grows.",
+      },
+      {
+        id: "uk-wide",
+        question: "Do you provide retained HR services outside London?",
+        answer:
+          "Yes. We support employers across the UK. Most retained support can be delivered by phone, email and video, with on-site time agreed where it is useful.",
+      },
+      {
+        id: "minimum-term",
+        question: "What should a retained HR agreement include?",
+        answer:
+          "It should set out the services covered, exclusions, contact arrangements, response expectations, fees, the length of the agreement and how it can be ended.",
+      },
+    ],
+    guide: {
+      kicker: "Retained HR explained",
+      heading: "How retained HR services work for UK employers",
+      intro:
+        "Retained HR gives your business ongoing access to HR advice for an agreed scope and fee. This guide explains what is usually included, how it compares with other options and what to agree before you start.",
+      sections: [
+        {
+          heading: "What retained HR means",
+          paragraphs: [
+            "With a retainer, you have an HR adviser who already knows your business, your contracts and your managers. You can ask for help when an issue is still small, instead of finding a consultant once it has become urgent.",
+            "It is different from hiring a consultant for a single project. The support continues, and so does the understanding of how your business works.",
+          ],
+        },
+        {
+          heading: "What retained HR support usually includes",
+          paragraphs: [
+            "Most retainers cover day-to-day advice for managers, help with absence, performance, conduct and grievances, reviews of contracts and policies, and regular check-ins on upcoming issues.",
+            "Larger pieces of work are often scoped separately. Examples include a full [HR compliance audit](/services/hr-compliance-audit-firm-in-the-uk/), a new [employee handbook](/services/employee-handbooks-and-hr-policies-firm-in-the-uk/) or a redundancy process. Ask which side of the line each one falls on.",
+          ],
+        },
+        {
+          heading: "Retained HR, ad hoc HR or an in-house hire",
+          paragraphs: [
+            "[Ad hoc support](/retained-hr-services-vs-ad-hoc-hr-consultancy-in-london/) suits businesses with occasional, one-off questions. A retainer suits those with regular people issues but not enough work for a full-time HR role. An in-house hire makes sense when you need someone present every day.",
+            "If the gap is senior leadership rather than day-to-day advice, a [fractional HR director](/services/fractional-hr-director-chief-people-officer-firm-in-the-uk/) may be a better fit.",
+          ],
+        },
+        {
+          heading: "What affects the cost of a retainer",
+          paragraphs: [
+            "The main factors are the number of employees and sites, how often managers need help, whether on-site time is included, and how much of your documentation needs work at the start. Ask whether unused time carries over, what counts as extra and how the fee is reviewed as you grow. You can compare our [partnership plans](/partnership/) to see how ongoing support is structured.",
+          ],
+        },
+        {
+          heading: "What to agree before you sign",
+          paragraphs: [
+            "Get the scope in writing: who your adviser is, how to contact them, expected response times, what is excluded, how long the agreement lasts and how either side can end it. Agree how employee information will be shared and kept secure.",
+            "Be cautious of any provider that cannot say clearly what is not covered.",
+          ],
+        },
+        {
+          heading: "What happens in the first few weeks",
+          paragraphs: [
+            "We start by reviewing your current contracts, policies and open people issues, then agree priorities with you. That gives us the background to advise your managers properly and shows you where the biggest risks are. Employers can use the service across the UK, with support delivered remotely and, where useful, on-site.",
+          ],
+        },
+      ],
+    },
+    relatedInsights: [
+      { title: "What are retained HR services?", path: "/what-are-retained-hr-services-uk/" },
+      { title: "Retained HR services vs ad hoc HR consultancy", path: "/retained-hr-services-vs-ad-hoc-hr-consultancy-in-london/" },
+      { title: "Retained HR service providers in the UK compared", path: "/top-15-retained-hr-service-providers-in-the-uk/" },
     ],
     legalReviewRequired: false,
   },
@@ -1384,6 +1455,78 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "No. This service advises on process, controls and provider relationships to reduce the risk of errors, but day-to-day payroll accuracy sits with your payroll provider or system.",
       },
+      {
+        id: "payroll-consultancy",
+        question: "What is the difference between payroll advisory and payroll consultancy?",
+        answer:
+          "The terms are often used for the same thing: independent advice on payroll processes, controls, systems and providers. Neither normally means running your payroll. Always check the scope in writing.",
+      },
+      {
+        id: "small-business",
+        question: "Is payroll advisory useful for a small business?",
+        answer:
+          "It can be, especially if one person handles payroll, errors keep coming back or you are about to change provider. A one-off review may be enough.",
+      },
+      {
+        id: "hr-and-payroll",
+        question: "Can you support HR and payroll processes together?",
+        answer:
+          "Yes. We look at how HR information reaches payroll, because that is where many errors start. We can also provide wider HR support. We do not process payroll.",
+      },
+    ],
+    guide: {
+      kicker: "Payroll advisory explained",
+      heading: "What payroll advisory services cover and when to use them",
+      intro:
+        "Payroll advisory, sometimes called payroll consultancy, helps you improve how payroll is run without handing it over. This guide explains what it covers, what to check first and how to choose support. It is general information, not tax or legal advice.",
+      sections: [
+        {
+          heading: "What a payroll adviser does",
+          paragraphs: [
+            "A payroll adviser reviews how pay information moves through your business: who approves changes, how HR passes on starters, leavers and absence, what is checked before payday, and how errors are put right. You get practical recommendations and support to put them in place.",
+            "The work is about process, controls and choosing the right provider or system. It does not replace the people or software that run your payroll each month.",
+          ],
+        },
+        {
+          heading: "Payroll advisory, payroll outsourcing or an accountant",
+          paragraphs: [
+            "With [payroll outsourcing](/payroll-advisory-vs-payroll-outsourcing/), a provider calculates pay, produces payslips and sends reports to HMRC for you. With payroll advisory, you keep your current arrangement and get independent help to improve it, or to decide whether to change it.",
+            "An accountant or tax adviser is the right person for tax advice. Many employers use more than one of these, so it helps to be clear about who is responsible for what.",
+          ],
+        },
+        {
+          heading: "What to check in a payroll review",
+          paragraphs: [
+            "Start with the basics. Employers must send a [Full Payment Submission to HMRC on or before payday](https://www.gov.uk/running-payroll/reporting-to-hmrc), and [keep PAYE records for three years](https://www.gov.uk/paye-for-employers/keeping-records) from the end of the tax year they relate to.",
+            "Then look at the areas where mistakes often start: [minimum wage calculations](https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage), overtime and holiday pay, late changes, and [workplace pension enrolment](https://www.gov.uk/workplace-pensions-employers). Pension [re-enrolment comes round every three years](https://www.thepensionsregulator.gov.uk/en/employers/re-enrolment) and is easy to miss.",
+          ],
+        },
+        {
+          heading: "Fixing the gap between HR and payroll",
+          paragraphs: [
+            "Many payroll errors begin before payroll sees the data. A pay rise is agreed but not passed on, a leaver is reported late, or absence is recorded in two places. Clear cut-off dates, one source of employee data and a named approver for changes prevent most of these.",
+            "If your systems do not talk to each other, [HRIS implementation](/services/hris-implementation-firm-in-the-uk/) support can help you plan how HR and payroll data should connect.",
+          ],
+        },
+        {
+          heading: "How to choose or change a payroll provider",
+          paragraphs: [
+            "Write down what you need before you ask for quotes: number of employees, pay frequencies, pension scheme, reporting, and how queries will be handled. Ask each provider what is included, what costs extra and who checks the work.",
+            "Plan the changeover around your pay dates. Agree who transfers the data, compare results from the old and new arrangements before you switch, and tell employees about anything that will look different on their payslip.",
+          ],
+        },
+        {
+          heading: "What affects the cost of payroll advisory",
+          paragraphs: [
+            "Cost depends on the number of employees and pay frequencies, how many systems and providers are involved, how complex your pay arrangements are, and whether you need a one-off review or ongoing support. A defined review is usually the simplest place to start, because it shows what needs attention before you commit to more.",
+          ],
+        },
+      ],
+    },
+    relatedInsights: [
+      { title: "What does a payroll adviser do?", path: "/what-does-a-payroll-advisor-do-uk/" },
+      { title: "Payroll advisory vs payroll outsourcing", path: "/payroll-advisory-vs-payroll-outsourcing/" },
+      { title: "Payroll advisory consultants in the UK compared", path: "/top-payroll-advisory-consultants-uk/" },
     ],
     legalReviewRequired: false,
   },
