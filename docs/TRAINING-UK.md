@@ -24,7 +24,7 @@ the checklist below is still outstanding.
 - Copy: `src/content/training-data.ts` (AI first draft, needs Apex HR review)
 - Templates: `src/components/templates/training-templates.tsx`
 - Enquiry form: `src/components/content/training-enquiry-form.tsx` (opens a
-  pre-filled email to `hello@apexhrllc.com`, like the contact form)
+  pre-filled email to `info@apexhrllc.com`, like the contact form)
 - Routes: `src/lib/training-route.tsx` and `src/app/training/`
 - Link band on three learning and leadership service pages:
   `src/components/sections/training-band.tsx` (hidden until publish)

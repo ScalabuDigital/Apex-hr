@@ -40,15 +40,16 @@ export const siteConfig = {
    * enquiry form, privacy policy and structured data. This is an email
    * address only — the website domain remains www.apexhrllc.co.uk.
    */
-  contactEmail: "hello@apexhrllc.com",
+  contactEmail: "info@apexhrllc.com",
   /**
    * Job board contact email shown on job board surfaces (vacancy archive
-   * fallback, application-form error message). Deliberately kept separate
-   * from `contactEmail` so general-contact changes never alter the job board.
+   * fallback, application-form error message). Currently the same brand-guide
+   * address as `contactEmail`, but kept as its own setting so the job board
+   * can be pointed elsewhere without changing general contact surfaces.
    * Job application notifications are sent by the WordPress plugin
    * (wordpress/apex-hr-vacancies), not by this value.
    */
-  jobBoardContactEmail: "hello@apexhrllc.co.uk",
+  jobBoardContactEmail: "info@apexhrllc.com",
 };
 
 export function absoluteUrl(path: string): string {
