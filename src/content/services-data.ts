@@ -1118,6 +1118,82 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "No. The audit identifies gaps and gives practical recommendations based on the evidence reviewed. It is not a certification or guarantee, and higher-risk findings may still need review by a qualified employment lawyer.",
       },
+      {
+        id: "what-to-ask",
+        question: "What should we ask an HR compliance consultant before appointing them?",
+        answer:
+          "Ask who will do the work, what is in and out of scope, how findings are prioritised, how your employee data will be protected, and whether support is available to put the recommendations in place. Ask how they handle questions that need legal advice. Clear answers to these tell you more than a general promise of compliance.",
+      },
+      {
+        id: "cost",
+        question: "What affects the cost of an HR compliance audit?",
+        answer:
+          "The main factors are the number of employees and sites, how many contract types and policies need reviewing, the condition of your records, whether manager interviews are included, and whether you want support implementing the findings. Apex HR agrees the scope with you first, so the quote reflects the work you need.",
+      },
+      {
+        id: "outdated-policies",
+        question: "Our policies are out of date. Should we start with an audit or a new handbook?",
+        answer:
+          "If you know which policies are out of date and your contracts and records are in good order, updating the handbook may be enough. If you are unsure where the gaps are, or managers apply the rules differently, start with an audit so the new policies address the real problems.",
+      },
+      {
+        id: "all-locations",
+        question: "Do you support employers in Manchester and other UK locations?",
+        answer:
+          "Yes. Apex HR supports employers across the UK, including Manchester. Much of an audit, such as reviewing contracts, policies and records, can be done remotely, and the working arrangements are agreed when the audit is scoped.",
+      },
+    ],
+    guide: {
+      kicker: "HR compliance audits explained",
+      heading: "What an HR compliance audit covers and how to choose the right support",
+      intro:
+        "HR compliance is easier to manage when you know where the gaps are. This guide explains what an audit looks at, what has changed in UK employment law, and how to choose a consultant you can trust. It is general information, not legal advice.",
+      sections: [
+        {
+          heading: "What an HR compliance audit checks",
+          paragraphs: [
+            "An audit compares what your documents say with what the law expects and what your managers actually do. It normally covers contracts and [written statements of employment particulars](https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars), [right to work checks](https://www.gov.uk/check-job-applicant-right-to-work), pay and working time records, holiday and absence, disciplinary and grievance procedures, and how employee records are kept.",
+            "The most useful findings often come from the difference between policy and practice. A sound disciplinary policy offers little protection if managers do not follow it.",
+          ],
+        },
+        {
+          heading: "Employment law changes to check your policies against",
+          paragraphs: [
+            "If your policies have not been reviewed recently, start with the changes made by the Employment Rights Act 2025. Since 30 October 2026, employers must take [all reasonable steps to prevent sexual harassment](https://www.acas.org.uk/sexual-harassment/steps-for-employers-to-prevent-sexual-harassment), which is a higher standard than before.",
+            "From 1 January 2027, employers must give workers a [separate written statement about their right to join a trade union](https://www.acas.org.uk/what-must-be-written-in-an-employment-contract), and the qualifying period for unfair dismissal protection reduces to six months for dismissals from that date. Further measures follow during 2027, so check the [GOV.UK timeline](https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update) for the current position.",
+          ],
+        },
+        {
+          heading: "How to find an HR consultant you can trust for compliance",
+          paragraphs: [
+            "Ask who will carry out the review and what experience they have with employers of your size and sector. Ask to see the scope in writing, including which documents, sites and groups of workers are covered. Ask how findings are prioritised, and whether the consultant can help you put them right.",
+            "Look for clear limits as well. A trustworthy consultant will tell you when a question needs an employment lawyer, and will not claim that an audit makes your business fully compliant.",
+          ],
+        },
+        {
+          heading: "HR advice, legal advice and compliance software",
+          paragraphs: [
+            "These do different jobs. Compliance software stores documents, tracks deadlines and records training. An HR consultant looks at how your people practices work day to day and helps managers apply them. An employment lawyer gives legal advice on specific risks, disputes and contract terms.",
+            "Many employers need a combination. An audit helps you decide what you need, so you do not buy software to solve a problem that is really about management practice.",
+          ],
+        },
+        {
+          heading: "How to prepare for an audit",
+          paragraphs: [
+            "Gather your contract templates, handbook and policies, a sample of employee files, right to work records, absence and holiday records, and any recent disciplinary or grievance cases. Note where practice differs between teams or sites. Good preparation keeps the review focused on the issues that matter.",
+          ],
+        },
+        {
+          heading: "What happens after the audit",
+          paragraphs: [
+            "You receive a prioritised plan, so you can deal with the highest risks first. That may mean updating your [employee handbook and HR policies](/services/employee-handbooks-and-hr-policies-firm-in-the-uk/), briefing managers or improving your records. If you do not have a full HR team, [retained HR support](/services/retained-hr-services-firm-in-the-uk/) can keep the work moving once the audit is complete.",
+          ],
+        },
+      ],
+    },
+    relatedInsights: [
+      { title: "What is an HR compliance audit? A practical UK employer checklist", path: "/what-is-an-hr-compliance-audit-uk/" },
+      { title: "Year-end HR health check vs full compliance audit", path: "/year-end-hr-health-check-vs-full-compliance-audit-which-does-your-business-need/" },
     ],
     legalReviewRequired: true,
   },
@@ -1174,6 +1250,76 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "No document can guarantee compliance on its own: policies are drafted to reflect current good practice and your business, but should be kept under review as law and circumstances change.",
       },
+      {
+        id: "legally-required",
+        question: "Is an employee handbook a legal requirement in the UK?",
+        answer:
+          "No, there is no legal requirement to have a document called an employee handbook. Employers must still provide certain information in writing, including a written statement of employment particulars, and a written health and safety policy if they have five or more employees. A handbook is a practical way to keep workplace rules and procedures in one place.",
+      },
+      {
+        id: "contracts",
+        question: "Can you help with employment contracts as well as the handbook?",
+        answer:
+          "Handbook work covers your policies and how they fit with your contracts. Starter employment contracts and offer templates are part of our HR support for small businesses and startups, and an HR compliance audit reviews the contracts you already use. Complex or high-risk contract terms should be checked by an employment lawyer.",
+      },
+      {
+        id: "what-we-need",
+        question: "What do you need from us to draft a handbook?",
+        answer:
+          "Your current contracts and policies, details of your working patterns, sites and benefits, and time with someone who knows how the business runs day to day. If you have nothing in writing yet, we start from a conversation about how you work now and what you want to be consistent.",
+      },
+      {
+        id: "existing-handbook",
+        question: "Can you update our existing handbook instead of starting again?",
+        answer:
+          "Yes. If the structure still works, we can review it, update the policies that are out of date and rewrite the parts people find unclear. Starting again usually makes sense only when the handbook no longer reflects how your business operates.",
+      },
+    ],
+    guide: {
+      kicker: "Handbooks and policies explained",
+      heading: "How to create an employee handbook that managers actually use",
+      intro:
+        "A good handbook answers everyday questions, sets fair expectations and helps managers act consistently. This guide explains which documents UK employers need, what to include and how the drafting process works. It is general information, not legal advice.",
+      sections: [
+        {
+          heading: "Which HR documents UK employers need",
+          paragraphs: [
+            "The law does not require a single document called an employee handbook, but it does require some information in writing. Employers must give employees and workers a [written statement of employment particulars](https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars) when they start work. Businesses with five or more employees must also [write down their health and safety policy](https://www.hse.gov.uk/simple-health-safety/policy/index.htm).",
+            "Disciplinary and grievance procedures should reflect the [Acas Code of Practice](https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures). Our [checklist of essential HR policies](/essential-hr-policies-uk-employers/) covers the wider set most employers consider.",
+          ],
+        },
+        {
+          heading: "Contract, handbook or policy: what goes where",
+          paragraphs: [
+            "The contract holds the terms agreed with each person, such as pay, hours and notice. The handbook explains how your workplace runs. Individual policies set out the detail on one subject, such as absence or flexible working.",
+            "Keeping them separate matters. Many employers state that the handbook is non-contractual, so policies can be updated without renegotiating contracts. The wording needs care, and terms that affect pay or other contractual rights should be checked with an employment lawyer.",
+          ],
+        },
+        {
+          heading: "What to include in an employee handbook",
+          paragraphs: [
+            "Most handbooks cover working hours and absence, holiday and family leave, conduct and performance, disciplinary and grievance procedures, equality and preventing harassment, health and safety, data protection, and use of IT and social media. Add what is specific to your business, such as shift patterns, lone working or driving for work. Read more about [what an employee handbook should include](/what-should-employee-handbook-include-uk/).",
+          ],
+        },
+        {
+          heading: "How we draft your handbook with you",
+          paragraphs: [
+            "We start with how your business works now: your existing documents, the questions managers are asked most often, and where practice varies. We then draft in plain language for your review, refine it with you, and support the rollout with a manager briefing.",
+            "Your input shapes the result. A handbook that describes how another company works will be ignored by your team, however well it is written.",
+          ],
+        },
+        {
+          heading: "Introducing and updating your policies",
+          paragraphs: [
+            "Tell people what is changing and why, give them time to read it, and keep a record that they have received it. Brief managers first, because employees will take their questions to them. Some changes may need consultation, particularly where they affect contractual terms.",
+            "Review policies at least once a year and whenever the law changes. Our guide to [updating your employee handbook](/updating-your-employee-handbook-process-timeline-and-cost/) explains the process. If you are not sure what needs attention, an [HR compliance audit](/services/hr-compliance-audit-firm-in-the-uk/) will help you find the gaps first.",
+          ],
+        },
+      ],
+    },
+    relatedInsights: [
+      { title: "What should an employee handbook include in the UK?", path: "/what-should-employee-handbook-include-uk/" },
+      { title: "Essential HR policies for UK employers: a compliance checklist", path: "/essential-hr-policies-uk-employers/" },
     ],
     legalReviewRequired: true,
   },
@@ -1583,6 +1729,24 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "Yes, if both parties want it and the contract terms allow it. Some engagement models include a transfer or introduction fee for moving a contractor or temporary worker into permanent employment, so check the terms before engagement starts. For roles you already know are permanent, a permanent search from the outset is usually more straightforward.",
       },
+      {
+        id: "transfer-fee",
+        question: "Do employers pay a fee to make a temporary worker permanent?",
+        answer:
+          "Sometimes. An employment business that supplied the worker can charge a transfer fee, often called a temp-to-perm fee, but only if your contract allows for it and also gives you the option of extending the assignment instead. The fee applies only within set time limits after the assignment starts or ends. Check the transfer terms before the worker starts, not when you are ready to make the offer.",
+      },
+      {
+        id: "permanent-and-interim",
+        question: "Can Apex HR support both permanent and interim hiring?",
+        answer:
+          "Yes. Contract staffing covers interim, fixed-term and project-based needs, and permanent recruitment covers ongoing roles. Planning both together helps you decide which roles need lasting capability, which need cover for a defined period, and where an interim appointment can hold the role while a permanent search runs.",
+      },
+      {
+        id: "compare-costs",
+        question: "How should we compare the cost of contract staffing providers?",
+        answer:
+          "Compare the whole arrangement, not only the day rate. Ask whether the rate includes the provider's margin, employer costs and holiday pay, whether there is a transfer fee if the person becomes permanent, what notice applies on each side, and what happens if the person is not right for the role. Ask every provider to quote on the same brief so the figures are comparable.",
+      },
     ],
     guide: {
       kicker: "Contract staffing explained",
@@ -1618,6 +1782,14 @@ export const serviceContent: ServiceContent[] = [
           heading: "Contractor screening and onboarding",
           paragraphs: [
             "Contractors need the same care at the start as employees: confirming skills and references, [right to work checks](https://www.gov.uk/check-job-applicant-right-to-work) where the engagement requires them, any sector-specific checks, system access, a clear statement of deliverables and a named contact. Good onboarding is what lets a contractor be productive in days rather than weeks.",
+          ],
+        },
+        {
+          heading: "Moving a contractor or temporary worker into a permanent role",
+          paragraphs: [
+            "Making a contractor or temporary worker permanent can work well: you have seen how they work, and they already know your organisation. The move still needs the same care as any other permanent appointment.",
+            "Start with the existing contract. If an employment business supplied the worker, it may be able to charge a transfer fee. According to [GOV.UK guidance on transfer fees](https://www.gov.uk/employment-agencies-and-businesses/fees-to-hiring-companies-transfer-fees), a fee can only apply if your contract also lets you extend the assignment instead, you do not take up that option, and you give the worker a permanent job less than 8 weeks after the assignment ends, or less than 14 weeks after it started if that is later. Different terms may apply to people working through their own limited company.",
+            "Then treat it as a new appointment. Confirm that the role is genuinely ongoing, benchmark the salary against your existing team rather than converting the day rate, and consider whether the role should be opened to other applicants. Complete a right to work check as the new employer, issue a [written statement of employment particulars](https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars), and take advice on whether earlier service counts towards continuous employment. If the move does not go ahead, [permanent recruitment](/services/permanent-recruitment-firm-in-the-uk/) gives you a structured way to fill the role.",
           ],
         },
         {
