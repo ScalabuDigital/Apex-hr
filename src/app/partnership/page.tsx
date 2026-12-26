@@ -20,6 +20,7 @@ import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
 import { LinkButton } from "@/components/ui/link-button";
 import { SectionKicker } from "@/components/ui/section-kicker";
 import { routes } from "@/config/routes";
+import { partnershipPlans, type PartnershipPlanId } from "@/content/partnership-plans";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 
@@ -30,56 +31,6 @@ export const metadata = buildMetadata({
   path: routes.partnership.path,
   index: routes.partnership.readyToIndex,
 });
-
-type PartnershipPlanId = "starter" | "growth" | "scale" | "enterprise";
-
-interface PartnershipPlan {
-  id: PartnershipPlanId;
-  name: string;
-  price: string;
-  comparisonPrice: string;
-  allocation: string;
-  description: string;
-}
-
-const partnershipPlans: PartnershipPlan[] = [
-  {
-    id: "starter",
-    name: "Starter Partner",
-    price: "From £500 / month",
-    comparisonPrice: "From £500",
-    allocation: "2 days",
-    description:
-      "2 days per month of strategic HR advisory. Ideal for businesses just beginning to formalise their people function. Includes a monthly strategy call and email support between sessions.",
-  },
-  {
-    id: "growth",
-    name: "Growth Partner",
-    price: "From £1,000 / month",
-    comparisonPrice: "From £1,000",
-    allocation: "5 days",
-    description:
-      "5 days per month plus project support. Consistent senior HR input as you scale your team and people practices. Includes quarterly people review sessions and priority access.",
-  },
-  {
-    id: "scale",
-    name: "Scale Partner",
-    price: "From £2,500 / month",
-    comparisonPrice: "From £2,500",
-    allocation: "10 days",
-    description:
-      "10 days per month with a dedicated HR Business Partner embedded in your leadership team rhythm. Full project support, board-level people reporting, and strategic people advisory included.",
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise Partner",
-    price: "Custom pricing",
-    comparisonPrice: "Custom pricing",
-    allocation: "Discuss requirements",
-    description:
-      "Full fractional Chief Human Resources Officer services plus a specialist team across talent, reward, L&D, DEI, and HR technology. Designed for complex, multi-market organisations with significant people challenges.",
-  },
-];
 
 const comparisonRows: {
   feature: string;

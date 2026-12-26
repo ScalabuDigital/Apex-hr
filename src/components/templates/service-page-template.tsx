@@ -8,6 +8,7 @@ import { EmptyEditorialState } from "@/components/content/empty-editorial-state"
 import { CaseStudyCard } from "@/components/content/case-study-card";
 import { getCaseStudiesForService, toCaseStudyPreview } from "@/content/case-studies-data";
 import { ContentGuideBand, RelatedInsightsPanel } from "@/components/content/content-guide";
+import { PartnershipPricingBand } from "@/components/sections/partnership-pricing-band";
 import { RevealHeading } from "@/components/motion/reveal-heading";
 import { FadeUp } from "@/components/motion/fade-up";
 import { SlideInRight } from "@/components/motion/slide-in";
@@ -290,6 +291,8 @@ export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEm
               </StaggerContainer>
             </section>
           )}
+
+          <PartnershipPricingBand />
 
           {(relatedServices.length > 0 || relatedSectors.length > 0) && (
             <section className="p-8 sm:p-10 lg:p-14">

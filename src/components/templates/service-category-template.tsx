@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SectionKicker } from "@/components/ui/section-kicker";
 import { LinkButton } from "@/components/ui/link-button";
 import { AnimatedSection } from "@/components/motion/animated-section";
+import { PartnershipPricingBand } from "@/components/sections/partnership-pricing-band";
 import { RevealHeading } from "@/components/motion/reveal-heading";
 import { FadeUp } from "@/components/motion/fade-up";
 import { SlideInRight } from "@/components/motion/slide-in";
@@ -412,6 +413,8 @@ export function ServiceCategoryTemplate({
           )}
         </section>
       )}
+
+      <PartnershipPricingBand className="bg-surface-page" />
 
       {category.faqs.length > 0 && (
         <section id="faqs" className="bg-surface-card p-8 sm:p-10 lg:p-14">
