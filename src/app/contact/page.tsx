@@ -141,8 +141,8 @@ export default function ContactPage() {
                     <MapPin aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <span className="flex-1">
-                    <span className="block text-small text-white/60">Based in</span>
-                    <span className="block text-body-lg font-bold text-white">London, United Kingdom</span>
+                    <span className="block text-small text-white/60">Our address</span>
+                    <span className="block text-body-lg font-bold text-white">{siteConfig.address.display}</span>
                   </span>
                 </div>
               </StaggerItem>

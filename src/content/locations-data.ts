@@ -1,9 +1,10 @@
+import { siteConfig } from "@/config/site";
 import type { ContentFaqItem } from "@/types/content";
 
 /**
  * Original first-draft location content. Per CLAUDE.md section 9 and this
  * phase's location rules: no physical office is claimed for any location
- * (no `office` reference exists), no local address or phone number is
+ * (London states only the confirmed business address), no other local address or phone number is
  * invented, and each entry uses genuinely distinct regional/economic
  * context rather than swapping a city name into identical copy. Slugs and
  * spellings cross-checked against src/config sectors/locations and the
@@ -27,6 +28,13 @@ const noOfficeFaq: ContentFaqItem = {
   answer: "Apex HR supports employers in this location remotely and, where useful, on-site: this page does not represent a confirmed local office.",
 };
 
+/** London only: the client-confirmed business address replaces the "no office" answer. */
+const londonAddressFaq: ContentFaqItem = {
+  id: "office",
+  question: "Where in London is Apex HR based?",
+  answer: `Apex HR's business address is ${siteConfig.address.display}. We support employers across London remotely and, where useful, on-site. The quickest way to reach us is by WhatsApp, email or the enquiry form.`,
+};
+
 export const locationContent: LocationContent[] = [
   {
     slug: "london",
@@ -37,7 +45,7 @@ export const locationContent: LocationContent[] = [
       "London's labour market is large, competitive and fast-moving, with strong demand across financial services, professional services and technology. Employers here typically compete on both reward and employer brand to attract talent.",
     relatedServiceSlugs: ["executive-search-firm-in-the-uk", "salary-benchmarking-firm-in-the-uk", "employer-branding-and-employee-value-proposition-evp-firm-in-the-uk"],
     relatedSectorSlugs: ["hr-company-for-financial-services-in-the-uk", "hr-company-for-professional-services-in-the-uk", "hr-company-for-it-in-the-uk"],
-    faqs: [noOfficeFaq],
+    faqs: [londonAddressFaq],
   },
   {
     slug: "manchester",
