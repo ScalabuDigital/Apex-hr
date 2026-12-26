@@ -204,8 +204,8 @@ describe("13. Existing service/sector URL architecture remains unchanged", () =>
 });
 
 describe("14. Existing redirect count", () => {
-  it("redirectRules.length is exactly 117 (116 plus the D-024 article redirect)", () => {
-    expect(redirectRules.length).toBe(117);
+  it("redirectRules.length is exactly 123 (116 plus the D-024 and D-025 redirects)", () => {
+    expect(redirectRules.length).toBe(123);
   });
 
   it("no redirect rule targets or originates from /privacy-policy/", () => {

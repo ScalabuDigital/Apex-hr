@@ -429,7 +429,7 @@ describe("13. New service and sector URL architecture remains intact", () => {
     }
   });
 
-  it("redirect rule count is 117 (116 at this remediation, plus the D-024 article redirect)", () => {
-    expect(redirectRules.length).toBe(117);
+  it("redirect rule count is 123 (116 at this remediation, plus the D-024 and D-025 redirects)", () => {
+    expect(redirectRules.length).toBe(123);
   });
 });

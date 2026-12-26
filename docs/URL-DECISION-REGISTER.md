@@ -362,6 +362,21 @@ Canonicals are unchanged: each site's pages stay self-canonical. Implementation:
 
 **Decision (user instruction, 26 December 2026):** Permanently redirect `/15-small-business-hr-support-companies-uk/` to `/15-small-business-hr-support-companies-in-the-uk/`. Google Search Console still shows the old address, it returned a 404, and WordPress has no record of it, so the automatic renamed-article lookup cannot resolve it. Implementation: `src/config/redirects.ts`.
 
+## D-025 — Redirect six old service addresses still linked from articles
+
+**Decision (user instruction, 26 December 2026):** Permanently redirect the six pre-D-017 service addresses below. D-017 left retired service addresses without redirects because nothing was known to link to them, but 58 links in 19 published Insights articles still do, and each returned a 404.
+
+| Old address | Current page |
+| --- | --- |
+| `/services/outsourced-hr-services/` | `/services/outsourced-hr-services-firm-in-the-uk/` |
+| `/services/retained-hr-services/` | `/services/retained-hr-services-firm-in-the-uk/` |
+| `/services/payroll-advisory/` | `/services/payroll-advisory-firm-in-the-uk/` |
+| `/services/employee-handbooks-hr-policies/` | `/services/employee-handbooks-and-hr-policies-firm-in-the-uk/` |
+| `/services/fractional-hr-director-chief-people-officer/` | `/services/fractional-hr-director-chief-people-officer-firm-in-the-uk/` |
+| `/services/hr-compliance-audit/` | `/services/hr-compliance-audit-firm-in-the-uk/` |
+
+This amends D-017 for these six addresses only; every other address it retired stays without a redirect. Article links in WordPress are unchanged. Implementation: `src/config/redirects.ts`.
+
 ## Redirect implementation checklist
 
 - Implement all entries in the workbook's `Redirects` sheet.

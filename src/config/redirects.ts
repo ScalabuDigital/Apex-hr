@@ -23,6 +23,10 @@
  * normally resolved through WordPress's own old-slug memory
  * (`findRenamedPostSlug`); list one here only when WordPress has no record
  * of the old address and it would otherwise 404.
+ *
+ * Six pre-D-017 service addresses were added under D-025 because published
+ * Insights articles still link to them. Every other address retired by
+ * D-017 stays without a redirect.
  */
 
 export interface RedirectRule {
@@ -152,4 +156,10 @@ export const redirectRules: RedirectRule[] = [
   { source: "/services/outsourced-hr-services-leicester/", destination: "/services/hr-compliance-audit-firm-in-the-uk-leicester/", reason: "Category-location page redirected to its single child service-location page to resolve cannibalisation between Outsourced HR Services and HR Compliance Audit (SEO audit Phase 2 Batch 3, docs/URL-DECISION-REGISTER.md D-015)" },
   { source: "/services/strategic-hr-and-workforce-advisory-leicester/", destination: "/services/strategic-workforce-planning-firm-in-the-uk-leicester/", reason: "Category-location page redirected to its single child service-location page to resolve cannibalisation between Strategic HR & Workforce Advisory and Strategic Workforce Planning (SEO audit Phase 2 Batch 3, docs/URL-DECISION-REGISTER.md D-015)" },
   { source: "/15-small-business-hr-support-companies-uk/", destination: "/15-small-business-hr-support-companies-in-the-uk/", reason: "Old article address seen in Google Search Console that WordPress no longer recognises (docs/URL-DECISION-REGISTER.md D-024)" },
+  { source: "/services/outsourced-hr-services/", destination: "/services/outsourced-hr-services-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
+  { source: "/services/retained-hr-services/", destination: "/services/retained-hr-services-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
+  { source: "/services/payroll-advisory/", destination: "/services/payroll-advisory-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
+  { source: "/services/employee-handbooks-hr-policies/", destination: "/services/employee-handbooks-and-hr-policies-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
+  { source: "/services/fractional-hr-director-chief-people-officer/", destination: "/services/fractional-hr-director-chief-people-officer-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
+  { source: "/services/hr-compliance-audit/", destination: "/services/hr-compliance-audit-firm-in-the-uk/", reason: "Pre-D-017 service address still linked from published Insights articles (docs/URL-DECISION-REGISTER.md D-025)" },
 ];
