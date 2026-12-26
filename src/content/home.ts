@@ -183,7 +183,7 @@ export interface PartnerBrand {
 export const partnerBrands: PartnerBrand[] = [
   { name: "Kuda", imageSrc: "/images/partner-brands/Kuda.png" },
   { name: "Opay", imageSrc: "/images/partner-brands/Opay.png" },
-  { name: "PalmPay", imageSrc: "/images/partner-brands/Palmpay.png" },
+  { name: "PalmPay", imageSrc: "/images/partner-brands/palmpay2.png" },
   { name: "Moniepoint", imageSrc: "/images/partner-brands/moniepoint2.png" },
   { name: "Wise", imageSrc: "/images/partner-brands/wise2.png" },
   { name: "dLocal", imageSrc: "/images/partner-brands/dlocal.png" },
