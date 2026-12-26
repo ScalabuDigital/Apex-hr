@@ -61,13 +61,33 @@ export const locationContent: LocationContent[] = [
   {
     slug: "birmingham",
     region: "West Midlands",
-    metaDescription: "HR and recruitment support for employers in Birmingham, covering manufacturing, professional services and logistics.",
-    coverageStatement: "Apex HR can support employers hiring and managing people across Birmingham and the wider West Midlands.",
+    metaDescription: "HR services for Birmingham employers: outsourced and retained HR, small business HR support, compliance and recruitment across the West Midlands.",
+    coverageStatement: "Apex HR provides HR services and recruitment support to employers across Birmingham and the wider West Midlands, from small businesses without an HR team to established organisations.",
     localContext:
       "Birmingham's economy spans manufacturing, professional services, logistics and a growing services sector, with strong transport links supporting regional and national hiring.",
     relatedServiceSlugs: ["permanent-recruitment-firm-in-the-uk", "hr-compliance-audit-firm-in-the-uk", "strategic-workforce-planning-firm-in-the-uk"],
     relatedSectorSlugs: ["hr-company-for-manufacturers-in-the-uk", "hr-company-for-distribution-in-the-uk", "hr-company-for-professional-services-in-the-uk"],
-    faqs: [noOfficeFaq],
+    faqs: [
+      noOfficeFaq,
+      {
+        id: "birmingham-hr-services",
+        question: "What HR services do you offer to companies in Birmingham?",
+        answer:
+          "We provide outsourced and retained HR support, HR compliance audits, employee handbooks and policies, employee relations support, workforce planning and recruitment. You can use one service or combine several.",
+      },
+      {
+        id: "birmingham-small-business",
+        question: "Do you support small businesses in Birmingham that have no HR team?",
+        answer:
+          "Yes. We can provide day-to-day HR advice, contracts and policies, and support with absence, performance and conduct issues, so you do not need to hire a full-time HR manager.",
+      },
+      {
+        id: "birmingham-choosing",
+        question: "How do I choose an HR company in Birmingham?",
+        answer:
+          "Check who will advise you, their experience with businesses of your size and sector, what is included in the fee, how quickly they respond and whether they can visit when needed. Ask for the scope and exclusions in writing.",
+      },
+    ],
   },
   {
     slug: "leeds",

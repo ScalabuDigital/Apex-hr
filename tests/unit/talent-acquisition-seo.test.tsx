@@ -218,9 +218,9 @@ describe("Talent acquisition cluster — rendered pages", () => {
   });
 
   /** Guides added for buyer questions found in Search Console; covered by service-buyer-questions.test.tsx. */
-  const OTHER_GUIDES = ["hr-compliance-audit-firm-in-the-uk", "employee-handbooks-and-hr-policies-firm-in-the-uk"];
+  const OTHER_GUIDES = ["hr-compliance-audit-firm-in-the-uk", "employee-handbooks-and-hr-policies-firm-in-the-uk", "payroll-advisory-firm-in-the-uk", "retained-hr-services-firm-in-the-uk"];
 
-  it("only adds guides to the recruitment children and the two approved HR services", () => {
+  it("only adds guides to the recruitment children and the approved HR services", () => {
     const withGuides = services.filter((s) => serviceContent.find((c) => c.slug === s.slug)?.guide).map((s) => s.slug);
     expect(withGuides.sort()).toEqual([...CHILDREN, ...OTHER_GUIDES].sort());
   });
