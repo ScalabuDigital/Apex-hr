@@ -11,7 +11,7 @@ import { WhyApexSection } from "@/components/sections/why-apex-section";
 import { SectorOverviewSection } from "@/components/sections/sector-overview-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
-import { ExpertsSection } from "@/components/sections/experts-section";
+import { PartnershipPricingBand } from "@/components/sections/partnership-pricing-band";
 import { CandidateGatewaySection } from "@/components/sections/candidate-gateway-section";
 import { InsightsSection } from "@/components/sections/insights-section";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -41,7 +41,9 @@ export const metadata: Metadata = buildMetadata({
  * Employer-first homepage, ordered per CLAUDE.md section 11 and
  * docs/CONTENT-MODEL.md section 8.4. Hero and trust are the most developed
  * sections; later sections carry restrained placeholders pending approved
- * content — see each section component for specifics.
+ * content — see each section component for specifics. Partnership pricing
+ * takes the place of the Apex experts section (D-027), which can return
+ * once approved practitioner profiles exist.
  */
 export default function HomePage() {
   const jsonLd = [getOrganizationJsonLd(), getWebsiteJsonLd()];
@@ -66,7 +68,7 @@ export default function HomePage() {
       <SectorOverviewSection />
       <ProcessSection />
       <CaseStudiesSection />
-      <ExpertsSection />
+      <PartnershipPricingBand homepage />
       <CandidateGatewaySection />
       {/* InsightsSection (src/components/sections/insights-section.tsx) is
           an async server component that fetches live WordPress posts and
