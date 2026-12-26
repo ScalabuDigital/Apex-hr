@@ -223,8 +223,8 @@ No testimonials exist anywhere in the codebase. None are referenced by any templ
 
 ## 8. Missing contact information
 
-- No verified phone number, email address or postal address exists anywhere in the codebase. The Contact page (`/contact/`) explains that verified details will be published once confirmed, and directs users to the Find Talent form instead.
-- No `office` records exist for any of the 16 location pages — none claims a physical Apex HR office, per CLAUDE.md section 9 and this phase's location rules.
+- Confirmed by the client: WhatsApp +44 7762 272692, info@apexhrllc.com, and the business address Covent Garden, London, WC2H 9JQ (`src/config/site.ts`). The street line is still needed.
+- No `office` records exist for any of the 16 location pages — London states the business address only, and none claims a physical Apex HR office, per CLAUDE.md section 9 and this phase's location rules.
 - `siteConfig.legalName` is set to `"Apex HR"` as a working name; no registered company name, company number or registered address is known or invented.
 
 ## 9. Missing media assets

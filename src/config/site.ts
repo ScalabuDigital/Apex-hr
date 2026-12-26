@@ -40,6 +40,17 @@ export const siteConfig = {
   ] satisfies { platform: SocialPlatform; url: string }[],
   /** Public contact channels confirmed by the client. */
   contactPhoneDisplay: "+44 7762 272692",
+  /**
+   * Business address confirmed by the client (26 December 2026). No street
+   * line has been supplied, so none is shown or put in structured data. This
+   * is not a claim of a walk-in office.
+   */
+  address: {
+    district: "Covent Garden",
+    city: "London",
+    postcode: "WC2H 9JQ",
+    display: "Covent Garden, London, WC2H 9JQ",
+  },
   whatsappNumber,
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
   /**

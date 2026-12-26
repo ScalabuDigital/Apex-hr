@@ -10,8 +10,8 @@ import { parseVacancyLocations, stripHtmlToPlainText, type Vacancy } from "@/lib
  *
  * `contactPoint`/`address` use confirmed public contact details and location.
  * The contact point is email-only because the public number is WhatsApp-only;
- * `address` deliberately omits `streetAddress`, since only the city is
- * verified, not a specific office. `areaServed: "GB"` reflects genuine
+ * `address` deliberately omits `streetAddress`, since the client has confirmed
+ * the district, city and postcode but not a street line. `areaServed: "GB"` reflects genuine
  * UK-wide service coverage, not a claim of a physical presence in every area.
  */
 export function getOrganizationJsonLd() {
@@ -24,7 +24,8 @@ export function getOrganizationJsonLd() {
     areaServed: "GB",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "London",
+      addressLocality: siteConfig.address.city,
+      postalCode: siteConfig.address.postcode,
       addressCountry: "GB",
     },
     contactPoint: {

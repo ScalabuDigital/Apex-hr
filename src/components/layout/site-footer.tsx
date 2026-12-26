@@ -51,6 +51,7 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-body text-white/80">
               A UK HR, recruitment and people-consulting partner for employers.
             </p>
+            <address className="mt-4 text-body not-italic text-white/80">{siteConfig.address.display}</address>
             <LinkButton
               href={primaryCta.route.path}
               variant="secondary"
