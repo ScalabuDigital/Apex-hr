@@ -6,6 +6,8 @@
  */
 const whatsappNumber = "447762272692";
 
+export type SocialPlatform = "LinkedIn" | "Instagram" | "Facebook" | "YouTube";
+
 export const siteConfig = {
   name: "Apex HR",
   legalName: "Apex HR",
@@ -29,8 +31,13 @@ export const siteConfig = {
   defaultTitle: "Apex HR — HR Company in the UK",
   defaultDescription:
     "Apex HR is a UK HR, recruitment and people-consulting partner for employers, offering outsourced HR, executive search and strategic workforce advisory.",
-  /** Left empty until an approved social profile is confirmed. */
-  socialProfiles: [] as string[],
+  /** Official profiles confirmed by the client; used by the footer and Organization `sameAs`. */
+  socialProfiles: [
+    { platform: "LinkedIn", url: "https://www.linkedin.com/company/apexhrllc/" },
+    { platform: "Instagram", url: "https://www.instagram.com/apexhrllc/" },
+    { platform: "Facebook", url: "https://www.facebook.com/people/Apex-HR-LLC/61595373056259/" },
+    { platform: "YouTube", url: "https://www.youtube.com/@ApexHRllc" },
+  ] satisfies { platform: SocialPlatform; url: string }[],
   /** Public contact channels confirmed by the client. */
   contactPhoneDisplay: "+44 7762 272692",
   whatsappNumber,

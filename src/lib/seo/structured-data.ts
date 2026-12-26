@@ -5,8 +5,8 @@ import { parseVacancyLocations, stripHtmlToPlainText, type Vacancy } from "@/lib
 /**
  * Organization + WebSite JSON-LD for the homepage, per CLAUDE.md section 16
  * structured-data table. Only includes fields backed by confirmed content —
- * do not add ratings, addresses, founding dates or social profiles until
- * they are verified and approved.
+ * do not add ratings, addresses, founding dates or further social profiles
+ * until they are verified and approved.
  *
  * `contactPoint`/`address` use confirmed public contact details and location.
  * The contact point is email-only because the public number is WhatsApp-only;
@@ -33,9 +33,7 @@ export function getOrganizationJsonLd() {
       email: siteConfig.contactEmail,
       areaServed: "GB",
     },
-    ...(siteConfig.socialProfiles.length > 0
-      ? { sameAs: siteConfig.socialProfiles }
-      : {}),
+    sameAs: siteConfig.socialProfiles.map((profile) => profile.url),
   };
 }
 
