@@ -1062,6 +1062,11 @@ export const serviceContent: ServiceContent[] = [
           "No. Needs vary by team size, sector and growth plans. Support is scoped to your specific stage and priorities rather than a standard package.",
       },
     ],
+    relatedInsights: [
+      { title: "What HR services do small businesses need in the UK?", path: "/what-hr-services-do-small-businesses-need-in-the-uk/" },
+      { title: "Outsourced HR vs in-house HR for SMEs", path: "/outsourced-hr-vs-in-house-hr/" },
+      { title: "Year-end HR support for UK SMEs", path: "/year-end-hr-support-uk-smes/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -1118,6 +1123,11 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "No. This is an advisory leadership role, not a statutory director or company secretary appointment, and it does not transfer legal or management authority to Apex HR.",
       },
+    ],
+    relatedInsights: [
+      { title: "What is a fractional HR director and when should you hire one?", path: "/fractional-hr-director-uk/" },
+      { title: "Fractional CPO vs interim HR director", path: "/fractional-cpo-vs-interim-hr-director/" },
+      { title: "Outsourced HR vs fractional HR director", path: "/outsourced-hr-vs-fractional-hr-director-which-support-model-fits-your-goals/" },
     ],
     legalReviewRequired: false,
   },
@@ -2260,6 +2270,10 @@ export const serviceContent: ServiceContent[] = [
           "The employer is responsible for the underlying business decision and for ensuring the process is lawful, informed by qualified legal advice. Apex HR provides HR process and documentation support, not a legal determination of fairness.",
       },
     ],
+    relatedInsights: [
+      { title: "Redundancy process in the UK: a step-by-step HR guide", path: "/redundancy-process-in-the-uk-an-employers-step-by-step-hr-guide/" },
+      { title: "Restructuring vs a recruitment freeze", path: "/restructuring-vs-recruitment-freeze/" },
+    ],
     legalReviewRequired: true,
   },
   {
@@ -2315,6 +2329,10 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "Not necessarily. Whether TUPE applies depends on the specific facts of the transaction. Apex HR supports the HR process around a transfer; the legal determination should be confirmed with a qualified employment lawyer.",
       },
+    ],
+    relatedInsights: [
+      { title: "TUPE transfer checklist: before, during and after", path: "/tupe-transfer-checklist-hr-steps-before-during-and-after-a-business-transfer-in-uk/" },
+      { title: "HR due diligence checklist for mergers and acquisitions", path: "/hr-due-diligence-checklist-for-mergers-and-acquisitions-in-uk/" },
     ],
     legalReviewRequired: true,
   },
@@ -2380,6 +2398,10 @@ export const serviceContent: ServiceContent[] = [
           "Not automatically. Legal privilege depends on how and by whom an investigation is commissioned, and should be confirmed with a qualified employment lawyer if this matters for a specific situation.",
       },
     ],
+    relatedInsights: [
+      { title: "How to reduce employment tribunal risk before a dispute escalates", path: "/how-hr-teams-can-reduce-employment-tribunal-risk-before-a-dispute-escalates-in-uk/" },
+      { title: "What is employee relations in HR?", path: "/what-is-employee-relations-in-hr-a-guide-for-uk-employers/" },
+    ],
     legalReviewRequired: true,
   },
   {
@@ -2443,6 +2465,10 @@ export const serviceContent: ServiceContent[] = [
           "No. Mediation suits situations where a facilitated conversation could help. It is not appropriate for every dispute, and suitability is assessed before proceeding.",
       },
     ],
+    relatedInsights: [
+      { title: "What is employee relations in HR?", path: "/what-is-employee-relations-in-hr-a-guide-for-uk-employers/" },
+      { title: "How to reduce employment tribunal risk before a dispute escalates", path: "/how-hr-teams-can-reduce-employment-tribunal-risk-before-a-dispute-escalates-in-uk/" },
+    ],
     legalReviewRequired: true,
   },
   {
@@ -2498,6 +2524,10 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "Not automatically. Legal privilege depends on how materials are prepared and by whom, and should be confirmed with your legal representation.",
       },
+    ],
+    relatedInsights: [
+      { title: "How to reduce employment tribunal risk before a dispute escalates", path: "/how-hr-teams-can-reduce-employment-tribunal-risk-before-a-dispute-escalates-in-uk/" },
+      { title: "Unfair dismissal after six months: hiring and probation", path: "/unfair-dismissal-six-months-hiring-probation/" },
     ],
     legalReviewRequired: true,
   },
@@ -2560,6 +2590,10 @@ export const serviceContent: ServiceContent[] = [
           "No. Outplacement provides practical career-transition support. It cannot guarantee interviews, offers, placement or a specific timescale for finding new employment.",
       },
     ],
+    relatedInsights: [
+      { title: "Redundancy process in the UK: a step-by-step HR guide", path: "/redundancy-process-in-the-uk-an-employers-step-by-step-hr-guide/" },
+      { title: "Restructuring vs a recruitment freeze", path: "/restructuring-vs-recruitment-freeze/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -2616,6 +2650,10 @@ export const serviceContent: ServiceContent[] = [
         answer:
           "No. Apex HR supports your organisation's own preparation and process as the employer. It does not act as your legal counsel or as the trade union, and specific legal questions about collective bargaining obligations should be confirmed with a qualified employment lawyer.",
       },
+    ],
+    relatedInsights: [
+      { title: "Trade union negotiation strategies for employers", path: "/trade-union-negotiation-strategies-for-employers-preparing-for-collective-discussions/" },
+      { title: "What is industrial relations in HR?", path: "/what-is-industrial-relations-in-hr-a-guide-for-uk-employers/" },
     ],
     legalReviewRequired: true,
   },
@@ -2727,6 +2765,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "decision-rights", question: "What are 'decision rights' in organisation design?", answer: "Decision rights describe who is accountable for making which decisions within a structure. Clarifying this alongside reporting lines can help reduce duplicated effort and slow decision-making." },
       { id: "final-say", question: "Does Apex HR make the final decision on our structure?", answer: "No. Apex HR provides analysis and design options. Final decisions on organisational structure remain with your leadership team." },
     ],
+    relatedInsights: [
+      { title: "Restructuring vs a recruitment freeze", path: "/restructuring-vs-recruitment-freeze/" },
+      { title: "How to build a workforce plan in the UK", path: "/how-to-build-a-workforce-plan-in-the-uk/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -2778,6 +2820,10 @@ export const serviceContent: ServiceContent[] = [
     additionalFaqs: [
       { id: "project-management", question: "Is this the same as project management?", answer: "No. Apex HR's change management support focuses on the people side of change, such as communication, engagement and manager support. It works alongside, not in place of, project or programme management for the underlying change itself." },
       { id: "resistance", question: "Can you guarantee employees will accept the change?", answer: "No. Apex HR cannot guarantee acceptance, adoption rates or the elimination of resistance. The aim is a structured, well-communicated process that gives the change the best practical chance of success." },
+    ],
+    relatedInsights: [
+      { title: "Digital HR vs traditional HR: what changes?", path: "/digital-hr-vs-traditional-hr-in-uk-what-changes-during-hr-transformation/" },
+      { title: "Restructuring vs a recruitment freeze", path: "/restructuring-vs-recruitment-freeze/" },
     ],
     legalReviewRequired: false,
   },
@@ -2883,6 +2929,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "legal-transfers", question: "Does this cover the legal position on employee transfers, such as TUPE?", answer: "No. Apex HR does not provide legal conclusions on employee transfers or liabilities. Where TUPE or similar considerations apply, a qualified employment lawyer should be involved; see also TUPE Advisory." },
       { id: "financial-diligence", question: "Does this replace financial or legal due diligence on the transaction?", answer: "No. This service focuses specifically on people and organisational due diligence, working alongside your financial, legal and tax advisers rather than replacing them." },
     ],
+    relatedInsights: [
+      { title: "HR due diligence checklist for mergers and acquisitions", path: "/hr-due-diligence-checklist-for-mergers-and-acquisitions-in-uk/" },
+      { title: "TUPE transfer checklist: before, during and after", path: "/tupe-transfer-checklist-hr-steps-before-during-and-after-a-business-transfer-in-uk/" },
+    ],
     legalReviewRequired: true,
   },
 
@@ -2939,6 +2989,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "data-quality", question: "How reliable is the benchmarking data?", answer: "Results depend on the quality, coverage and date of the market data available for the roles and sector in question: data sources and their limitations are made clear as part of the exercise." },
       { id: "decision", question: "Does the benchmark tell us exactly what to pay?", answer: "No. Market data informs pay decisions rather than dictating them. Final pay decisions remain with your organisation, taking the benchmark alongside your own budget, strategy and internal equity considerations." },
     ],
+    relatedInsights: [
+      { title: "What is reward strategy and why does it matter?", path: "/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/" },
+      { title: "Christmas bonus vs pay rise vs employee benefits", path: "/christmas-bonus-vs-pay-rise-vs-employee-benefits-which-delivers-better-value/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -2993,6 +3047,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-performance", question: "Is job evaluation the same as assessing an employee's performance?", answer: "No. Job evaluation assesses the role itself, including its responsibilities and organisational value, not the performance of the person currently doing it. Performance is assessed separately through performance management." },
       { id: "vs-benchmarking", question: "How does this differ from salary benchmarking?", answer: "Job evaluation looks at internal consistency: how roles compare to each other within your organisation. Salary benchmarking looks externally, comparing pay to the market. They work well together but ask different questions." },
       { id: "final-decision", question: "Who makes the final pay decision?", answer: "Job evaluation and the resulting structure inform pay decisions, but final decisions on individual pay remain with your organisation's management." },
+    ],
+    relatedInsights: [
+      { title: "What is reward strategy and why does it matter?", path: "/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/" },
+      { title: "How to write a job description and person specification", path: "/how-to-write-job-description-person-specification-in-uk/" },
     ],
     legalReviewRequired: true,
   },
@@ -3050,6 +3108,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-executive", question: "Does this cover executive pay and share schemes?", answer: "Not specifically. Executive pay and share-based reward are covered by Executive Compensation & Share Schemes. Reward Strategy sets the organisation-wide approach that executive reward typically sits within." },
       { id: "tax", question: "Does Apex HR provide tax advice on reward or benefits?", answer: "No. Tax, accounting and other regulated financial advice is outside Apex HR's scope. Qualified tax or financial advisers should be involved wherever a reward decision has tax or accounting implications." },
     ],
+    relatedInsights: [
+      { title: "What is reward strategy and why does it matter?", path: "/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/" },
+      { title: "Christmas bonus vs pay rise vs employee benefits", path: "/christmas-bonus-vs-pay-rise-vs-employee-benefits-which-delivers-better-value/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3105,6 +3167,9 @@ export const serviceContent: ServiceContent[] = [
       { id: "discrimination", question: "Does this determine whether unlawful pay discrimination has taken place?", answer: "No. Apex HR's analysis identifies patterns and questions that may need further investigation. A legal determination of unlawful discrimination requires qualified legal advice." },
       { id: "close-gap", question: "Can you guarantee that identified pay gaps will close?", answer: "No. Apex HR can support analysis, reporting and action planning, but closing a pay gap depends on decisions and actions your organisation takes over time, and no guaranteed outcome can be promised." },
     ],
+    relatedInsights: [
+      { title: "What is reward strategy and why does it matter?", path: "/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/" },
+    ],
     legalReviewRequired: true,
   },
   {
@@ -3159,6 +3224,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-reward-strategy", question: "How does Employee Benefits Consulting differ from Reward Strategy?", answer: "Reward Strategy sets the organisation-wide approach connecting pay, benefits, incentives and recognition to your goals. Employee Benefits Consulting focuses specifically on reviewing and designing the benefits component within that approach." },
       { id: "regulated-advice", question: "Does Apex HR provide financial, insurance, pension or tax advice on benefits?", answer: "No. These are regulated activities requiring a qualified, authorised adviser. Apex HR's role is reviewing and designing your benefits approach from an HR and workforce perspective, working alongside your regulated advisers where needed." },
       { id: "provider-savings", question: "Can you guarantee savings from switching benefits providers?", answer: "No. Any potential savings depend on your current arrangements, the market and decisions your organisation makes. Apex HR does not guarantee provider savings, uptake or employee satisfaction." },
+    ],
+    relatedInsights: [
+      { title: "Christmas bonus vs pay rise vs employee benefits", path: "/christmas-bonus-vs-pay-rise-vs-employee-benefits-which-delivers-better-value/" },
+      { title: "What is reward strategy and why does it matter?", path: "/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/" },
     ],
     legalReviewRequired: false,
   },
@@ -3273,6 +3342,9 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-strategy", question: "How does this relate to learning strategy?", answer: "Learning Strategy & Capability Development sets the organisation-wide approach to learning and development. Leadership & Management Training is one form of delivery that can sit within that strategy." },
       { id: "accreditation", question: "Does this lead to a formal qualification?", answer: "Not by default. Training is designed around your management context rather than a fixed accredited course. Where a specific accreditation is relevant and available, this would be confirmed separately." },
     ],
+    relatedInsights: [
+      { title: "Leadership training vs executive coaching", path: "/leadership-training-vs-executive-coaching-where-should-your-2027-budget-go/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3328,6 +3400,9 @@ export const serviceContent: ServiceContent[] = [
       { id: "confidentiality-limits", question: "Are there any limits to coaching confidentiality?", answer: "Coaching conversations are treated as confidential between coach and leader, with only agreed themes shared with sponsors. There are limited circumstances, such as safeguarding concerns or legal obligations, where confidentiality may need to be limited: this is explained as part of any coaching arrangement." },
       { id: "vs-performance-management", question: "Is 360 feedback the same as a performance appraisal?", answer: "No. 360-degree feedback gathers colleagues' perceptions to inform coaching and development, and is not a validated clinical or psychological assessment. Performance appraisal is a separate, organisation-owned process assessing performance against job objectives; see Performance Management." },
     ],
+    relatedInsights: [
+      { title: "Leadership training vs executive coaching", path: "/leadership-training-vs-executive-coaching-where-should-your-2027-budget-go/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3381,6 +3456,9 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-training", question: "How does this differ from leadership training?", answer: "Learning Strategy & Capability Development sets the organisation-wide learning approach and priorities. Leadership & Management Training is one form of delivery (a specific training programme) that can sit within that strategy." },
       { id: "vs-workforce-planning", question: "How does this differ from strategic workforce planning?", answer: "Strategic Workforce Planning focuses on future workforce numbers, structure and roles. Learning Strategy & Capability Development focuses on the learning and capability-building activity needed to develop your existing and future workforce." },
       { id: "roi", question: "Can you guarantee a return on our learning investment?", answer: "No. Measurement and evaluation can be planned as part of the strategy, but return on investment depends on many factors beyond the strategy itself, including how it's implemented and adopted." },
+    ],
+    relatedInsights: [
+      { title: "Leadership training vs executive coaching", path: "/leadership-training-vs-executive-coaching-where-should-your-2027-budget-go/" },
     ],
     legalReviewRequired: false,
   },
@@ -3439,6 +3517,11 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-coaching", question: "How does this differ from executive coaching?", answer: "Performance Management designs the organisation-wide process for setting expectations and reviewing performance. Executive Coaching & 360 Feedback is individual, one-to-one development work for a specific leader." },
       { id: "decisions", question: "Does Apex HR make performance-related decisions, such as pay or promotion?", answer: "No. Apex HR designs the process and supports managers in using it. Decisions such as pay, promotion, disciplinary action or dismissal remain with your organisation's management." },
     ],
+    relatedInsights: [
+      { title: "Annual reviews vs continuous performance management", path: "/annual-performance-reviews-vs-continuous-performance-management/" },
+      { title: "How to run an effective end-of-year performance review", path: "/how-to-run-an-effective-end-of-year-performance-review/" },
+      { title: "Performance management framework redesign: services and costs", path: "/performance-management-framework-redesign-services-and-costs/" },
+    ],
     legalReviewRequired: true,
   },
   {
@@ -3496,6 +3579,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-recruitment", question: "How does talent mapping differ from recruitment?", answer: "Talent mapping considers internal talent already within your organisation. External recruitment looks outside the organisation to fill a role. The two are often used together, particularly where internal readiness gaps exist." },
       { id: "data-handling", question: "How is employee information handled in this process?", answer: "Succession and talent-mapping discussions involve identifiable information about individuals. This should be handled carefully, on a need-to-know basis, consistent with your data-protection obligations." },
     ],
+    relatedInsights: [
+      { title: "Talent acquisition vs recruitment vs talent management", path: "/talent-acquisition-vs-recruitment-vs-talent-management/" },
+      { title: "How to build a workforce plan in the UK", path: "/how-to-build-a-workforce-plan-in-the-uk/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3549,6 +3636,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-job-evaluation", question: "How does this differ from job evaluation?", answer: "Job evaluation assesses a role's relative value for pay purposes. A competency framework defines the skills, knowledge and behaviours expected at a role or level, and can be used alongside job evaluation, performance management and recruitment." },
       { id: "vs-performance-management", question: "How does this relate to performance management?", answer: "A competency framework can provide one of the reference points a performance process assesses people against. Performance Management is the broader process design; the framework is one input into it." },
       { id: "psychometric", question: "Is this a psychometric or personality assessment?", answer: "No. A competency framework defines observable skills, knowledge and behaviours relevant to a role, not a clinical, personality or psychometric assessment of an individual." },
+    ],
+    relatedInsights: [
+      { title: "Performance management framework redesign: services and costs", path: "/performance-management-framework-redesign-services-and-costs/" },
+      { title: "How to write a job description and person specification", path: "/how-to-write-job-description-person-specification-in-uk/" },
     ],
     legalReviewRequired: false,
   },
@@ -3604,6 +3695,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-survey", question: "Is this the same as an engagement survey?", answer: "No. An engagement survey is one way of listening to employees and can inform this work, but Employee Experience Strategy looks at the wider employee journey, not only survey data. See Employee Engagement Surveys & Action Planning for that specific service." },
       { id: "vs-culture", question: "How does this differ from culture transformation?", answer: "Employee Experience Strategy focuses on the journey and touchpoints employees move through. Culture Transformation focuses more directly on organisational behaviours and ways of working. The two are related and often connected, but address different questions." },
       { id: "decisions", question: "Does employee feedback automatically determine the resulting decisions?", answer: "No. Feedback informs the strategy and priorities, but decisions remain with your leadership and management team. Feedback does not transfer decision-making authority to Apex HR." },
+    ],
+    relatedInsights: [
+      { title: "Annual engagement survey vs pulse survey", path: "/annual-engagement-survey-vs-pulse-survey-which-should-you-run-at-year-end/" },
+      { title: "What is talent acquisition and retention in HRM?", path: "/what-is-talent-acquisition-and-retention-in-hrm/" },
     ],
     legalReviewRequired: false,
   },
@@ -3661,6 +3756,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "small-groups", question: "Can employees in small teams be identified from their answers?", answer: "It's possible, particularly in small teams or through detailed free-text comments, even where a survey is intended to be anonymous or confidential. Reporting thresholds and free-text handling are agreed as part of the engagement to manage this risk, but it cannot be entirely eliminated." },
       { id: "objective-truth", question: "Are survey results treated as the final word on engagement?", answer: "No. Survey results are one useful input alongside management's own knowledge and judgement, not an objective, standalone truth or a substitute for management decision-making." },
     ],
+    relatedInsights: [
+      { title: "Annual engagement survey vs pulse survey", path: "/annual-engagement-survey-vs-pulse-survey-which-should-you-run-at-year-end/" },
+      { title: "Year-end people analytics: 12 HR metrics to review", path: "/year-end-people-analytics-12-hr-metrics-to-review-before-planning-2027/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3715,6 +3814,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-recruitment", question: "Is this the same as recruitment marketing or advertising?", answer: "No. This service focuses on defining the Employee Value Proposition (EVP) and messaging framework. Recruitment marketing campaign execution and specific vacancy delivery are separate activities, which can be coordinated with your marketing function, agency, or Apex HR's recruitment services." },
       { id: "employee-endorsement", question: "Does the EVP imply that all employees endorse it?", answer: "No. Messaging is grounded in genuine research into what employees value, but it is not presented as a formal endorsement by every employee, and individual employee statements are not fabricated or attributed without basis." },
       { id: "guarantees", question: "Can you guarantee this will improve our applicant numbers or retention?", answer: "No. A genuine, well-communicated EVP can support attraction and retention, but Apex HR cannot guarantee applicant numbers, quality of hire, acceptance rates, retention or reputation outcomes, which depend on many factors beyond messaging." },
+    ],
+    relatedInsights: [
+      { title: "What is talent acquisition and retention in HRM?", path: "/what-is-talent-acquisition-and-retention-in-hrm/" },
+      { title: "How to design a graduate scheme that attracts and retains talent", path: "/design-graduate-scheme-attracts-retains-uk-talent/" },
     ],
     legalReviewRequired: false,
   },
@@ -3771,6 +3874,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "fit-for-work", question: "Does Apex HR decide whether an employee is fit for work?", answer: "No. Fitness-for-work decisions are a clinical or occupational-health judgement, not something Apex HR's HR strategy and manager-capability support provides." },
       { id: "vs-eap", question: "Is this the same as an employee assistance programme?", answer: "No. An employee assistance programme provides confidential, individual support services directly to employees. This service is HR-led organisational and manager-capability support; the two can complement each other." },
       { id: "confidentiality-limits", question: "Is everything discussed as part of this work kept confidential?", answer: "Not in every circumstance. Employer safeguarding duties and information-sharing requirements can mean some information needs to be shared or acted on. This is explained as part of any engagement, rather than assumed by default." },
+    ],
+    relatedInsights: [
+      { title: "What is employee relations in HR?", path: "/what-is-employee-relations-in-hr-a-guide-for-uk-employers/" },
+      { title: "How to manage employee absence and winter disruption", path: "/how-to-manage-employee-absence-and-winter-weather-disruption-at-year-end/" },
     ],
     legalReviewRequired: false,
   },
@@ -3830,6 +3937,9 @@ export const serviceContent: ServiceContent[] = [
       { id: "data", question: "Does this involve analysing our workforce demographic data?", answer: "It can, where relevant and agreed: data sources, access, purpose and reporting approach are agreed as part of the engagement. No workforce demographics, pay gaps or protected-characteristic findings are assumed or invented in advance." },
       { id: "employment-decisions", question: "Does Apex HR make hiring or promotion decisions as part of this work?", answer: "No. Apex HR supports strategy, policy and practice. Hiring, promotion, retention and other employment decisions remain with your organisation." },
     ],
+    relatedInsights: [
+      { title: "Essential HR policies for UK employers: a compliance checklist", path: "/essential-hr-policies-uk-employers/" },
+    ],
     legalReviewRequired: true,
   },
 
@@ -3886,6 +3996,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-transformation", question: "How does this differ from digital HR transformation?", answer: "Digital HR Transformation is a wider organisational change effort spanning processes, data and ways of working, which can involve more than one system. HRIS Implementation focuses specifically on implementing a particular HR information system." },
       { id: "data-controller", question: "Does Apex HR act as the data controller for our HR system?", answer: "No. Data controller responsibilities remain with your organisation. Apex HR supports the implementation project, not the ongoing hosting, security or data-controller role for the system." },
     ],
+    relatedInsights: [
+      { title: "HRIS implementation process: a step-by-step guide", path: "/hris-implementation-process-a-step-by-step-guide-for-uk-hr-teams/" },
+      { title: "Upgrade your existing HR system vs replace it", path: "/upgrade-your-existing-hr-system-vs-replace-it-what-to-decide-before-2027/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -3938,6 +4052,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "decision-owner", question: "Who makes the final decision on which software to buy?", answer: "You do. This service supports requirements gathering, market review and evaluation, but the purchasing decision remains with your organisation." },
       { id: "vs-implementation", question: "Does this include implementing the chosen system?", answer: "No. Implementation is a separate activity. See HRIS Implementation for support once a system has been selected." },
       { id: "roi", question: "Can you guarantee the system will deliver a return on investment?", answer: "No. A well-matched system supported by good requirements work improves the odds of a good outcome, but return on investment depends on many factors beyond selection, including implementation and adoption." },
+    ],
+    relatedInsights: [
+      { title: "Upgrade your existing HR system vs replace it", path: "/upgrade-your-existing-hr-system-vs-replace-it-what-to-decide-before-2027/" },
+      { title: "HR technology and people analytics support: services and costs", path: "/hr-technology-and-people-analytics-support-for-2027-services-and-implementation-costs/" },
     ],
     legalReviewRequired: false,
   },
@@ -3996,6 +4114,11 @@ export const serviceContent: ServiceContent[] = [
       { id: "data-quality", question: "How reliable are the dashboards?", answer: "Reliability depends on the quality, completeness and context of the underlying data. Data limitations are made clear as part of the engagement rather than presented as complete or error-free." },
       { id: "decisions", question: "Do dashboards make employment decisions for us?", answer: "No. Dashboards and analytics inform decisions. Final employment decisions remain with your organisation's management, applying judgement alongside the data." },
     ],
+    relatedInsights: [
+      { title: "What is people analytics and how can HR use it?", path: "/what-is-people-analytics-and-how-can-hr-use-it-in-uk/" },
+      { title: "The four levels of people analytics", path: "/the-four-levels-of-people-analytics-descriptive-to-predictive-hr-insights-in-uk/" },
+      { title: "Year-end people analytics: 12 HR metrics to review", path: "/year-end-people-analytics-12-hr-metrics-to-review-before-planning-2027/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -4048,6 +4171,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-single-system", question: "Is this the same as implementing a new HR system?", answer: "Not necessarily. Implementing a single system is covered by HRIS Implementation. Digital HR Transformation is broader, often spanning multiple processes, data sources and systems." },
       { id: "vs-change-management", question: "How does this differ from change management?", answer: "Change Management supports the people side of change generally. Digital HR Transformation is specifically about modernising HR technology, data and processes, and can draw on change management support as part of delivery." },
       { id: "timescale", question: "Can you guarantee when the transformation will be complete?", answer: "No. Timescales depend on scope, resourcing and how the organisation adopts change. A realistic roadmap is built together, but a fixed completion date cannot be guaranteed in advance." },
+    ],
+    relatedInsights: [
+      { title: "Digital HR vs traditional HR: what changes?", path: "/digital-hr-vs-traditional-hr-in-uk-what-changes-during-hr-transformation/" },
+      { title: "Upgrade your existing HR system vs replace it", path: "/upgrade-your-existing-hr-system-vs-replace-it-what-to-decide-before-2027/" },
     ],
     legalReviewRequired: false,
   },
@@ -4105,6 +4232,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "human-oversight", question: "Does Apex HR make employment decisions using AI on our behalf?", answer: "No. Apex HR does not make employment decisions using AI, automated or otherwise. Meaningful human responsibility is expected to remain in employment decisions, and policy guidance reflects that." },
       { id: "vs-technical", question: "Does this include building or securing AI systems?", answer: "No. This covers workplace HR policy and governance. Software development, technical AI implementation and system security are separate, specialist technical disciplines." },
     ],
+    relatedInsights: [
+      { title: "Updating your employee handbook: process, timeline and cost", path: "/updating-your-employee-handbook-process-timeline-and-cost/" },
+      { title: "Digital HR vs traditional HR: what changes?", path: "/digital-hr-vs-traditional-hr-in-uk-what-changes-during-hr-transformation/" },
+    ],
     legalReviewRequired: true,
   },
 
@@ -4159,6 +4290,10 @@ export const serviceContent: ServiceContent[] = [
       { id: "vs-fractional", question: "How does this differ from a fractional HR director?", answer: "A Fractional HR Director/Chief People Officer provides ongoing, part-time senior HR leadership capacity. People Strategy is a defined piece of strategic work; the two are often used together, but are separate services." },
       { id: "corporate-strategy", question: "Does this set our overall corporate strategy?", answer: "No. This connects HR and people priorities to your existing business goals. Overall corporate strategy remains a leadership responsibility." },
     ],
+    relatedInsights: [
+      { title: "How to build a workforce plan in the UK", path: "/how-to-build-a-workforce-plan-in-the-uk/" },
+      { title: "What is a fractional HR director and when should you hire one?", path: "/fractional-hr-director-uk/" },
+    ],
     legalReviewRequired: false,
   },
   {
@@ -4212,6 +4347,11 @@ export const serviceContent: ServiceContent[] = [
       { id: "certainty", question: "Are workforce planning scenarios guaranteed predictions?", answer: "No. Scenarios and forecasts are planning tools based on reasonable assumptions at the time, reviewed and adjusted as circumstances change. They are not certain predictions of the future." },
       { id: "vs-succession", question: "How does this differ from succession planning?", answer: "Succession Planning & Talent Mapping focuses on specific critical roles and the internal people who could step into them. Strategic Workforce Planning looks more broadly at future workforce numbers, capability and skills across the organisation." },
       { id: "vs-people-strategy", question: "How does this differ from people strategy?", answer: "People Strategy is broader, connecting overall HR priorities to business goals. Strategic Workforce Planning focuses specifically on future workforce demand, supply, capability and skills modelling." },
+    ],
+    relatedInsights: [
+      { title: "How to build a workforce plan in the UK", path: "/how-to-build-a-workforce-plan-in-the-uk/" },
+      { title: "Workforce planning consultancy: process, deliverables and cost", path: "/workforce-planning-consultancy-process-deliverables-and-cost/" },
+      { title: "Restructuring vs a recruitment freeze", path: "/restructuring-vs-recruitment-freeze/" },
     ],
     legalReviewRequired: false,
   },
