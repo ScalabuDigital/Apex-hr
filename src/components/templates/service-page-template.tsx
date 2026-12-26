@@ -15,6 +15,7 @@ import { SlideInRight } from "@/components/motion/slide-in";
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
 import { serviceCategoryIcons } from "@/lib/service-category-icons";
 import { routes } from "@/config/routes";
+import { cn } from "@/lib/utils";
 import type { RouteRecord } from "@/types/route";
 import type { ServiceContent } from "@/content/services-data";
 import { getService, getServiceCategory } from "@/config/services";
@@ -52,9 +53,10 @@ interface ServicePageTemplateProps {
  * - "Our delivery approach" keeps deliveryApproach as a static numbered
  *   timeline rather than an interactive picker, since each step is one
  *   sentence, not a title/description pair.
- * The case study and insight cards still render an honest empty state when
- * no genuine, approved content exists yet. No expert card is shown until
- * approved practitioner profiles exist. Each section
+ * The case study card still renders an honest empty state when no approved
+ * content exists yet. The insights card is left out when no published
+ * article fits, and no expert card is shown until approved practitioner
+ * profiles exist. Each section
  * is a full-width band with no side margin (per later user instruction;
  * previously a single rounded cream "page shell" card inset from the
  * browser edges).
@@ -70,6 +72,7 @@ interface ServicePageTemplateProps {
  */
 export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEmployersLink = false }: ServicePageTemplateProps) {
   const parentCategory = getServiceCategory(service.categorySlug);
+  const relatedInsights = service.relatedInsights ?? [];
   const CategoryIcon = parentCategory ? serviceCategoryIcons[parentCategory.slug] : undefined;
   const relatedServices = service.relatedServiceSlugs
     .map((slug) => getService(slug))
@@ -394,7 +397,7 @@ export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEm
             <RevealHeading>
               <SectionKicker tone="light">Still deciding</SectionKicker>
             </RevealHeading>
-            <StaggerContainer className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <StaggerContainer className={cn("mt-6 grid grid-cols-1 gap-6", relatedInsights.length > 0 && "md:grid-cols-2")}>
               <StaggerItem>
                 {closestCaseStudy ? (
                   <CaseStudyCard caseStudy={toCaseStudyPreview(closestCaseStudy)} />
@@ -402,13 +405,11 @@ export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEm
                   <EmptyEditorialState message="A relevant case study will appear here once verified evidence is approved." />
                 )}
               </StaggerItem>
-              <StaggerItem>
-                {service.relatedInsights && service.relatedInsights.length > 0 ? (
-                  <RelatedInsightsPanel insights={service.relatedInsights} />
-                ) : (
-                  <EmptyEditorialState message="A relevant insight article will appear here once published." />
-                )}
-              </StaggerItem>
+              {relatedInsights.length > 0 && (
+                <StaggerItem>
+                  <RelatedInsightsPanel insights={relatedInsights} />
+                </StaggerItem>
+              )}
             </StaggerContainer>
           </section>
 
