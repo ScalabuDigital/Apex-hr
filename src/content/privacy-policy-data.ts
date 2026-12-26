@@ -18,7 +18,9 @@
  * registered office, Data Protection Officer, ICO registration number, or
  * ICO contact address/telephone number is stated anywhere below, since none
  * of those exist in any authoritative source in this project — see the
- * implementation report for the full list of resulting placeholders.
+ * implementation report for the full list of resulting placeholders. The
+ * client-confirmed business address is shown as "Address" and is not described
+ * as a registered office.
  */
 
 import { siteConfig } from "@/config/site";
@@ -64,7 +66,7 @@ export interface PolicySection {
   trailingBlocks?: PolicyBlock[];
 }
 
-export const privacyPolicyLastUpdated = "22 September 2026";
+export const privacyPolicyLastUpdated = "26 December 2026";
 
 export const privacyPolicyLead = "How Apex HR collects, uses, protects and manages personal information.";
 
@@ -113,6 +115,7 @@ export const privacyPolicySections: PolicySection[] = [
         type: "contact",
         lines: [
           { label: "Email", value: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` },
+          { label: "Address", value: siteConfig.address.display },
           { label: "Website", value: "https://www.apexhrllc.co.uk", href: "/" },
         ],
       },
@@ -561,6 +564,7 @@ export const privacyPolicySections: PolicySection[] = [
         lines: [
           { label: "", value: "Apex HR" },
           { label: "Email", value: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` },
+          { label: "Address", value: siteConfig.address.display },
           { label: "Website", value: "https://www.apexhrllc.co.uk", href: "/" },
         ],
       },
