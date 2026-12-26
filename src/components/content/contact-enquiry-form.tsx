@@ -68,10 +68,23 @@ const inputClasses =
  * later from user interaction (switching purpose, e.g. the CV upload
  * field) render immediately visible rather than re-playing that entrance,
  * since they're a direct response to a click, not a scroll event.
+ *
+ * `short` (blog articles) asks only for what an adviser needs to reply:
+ * the WhatsApp, hiring role and topic fields are left out, and the
+ * article's own subject is sent as the topic instead.
  */
-export function ContactEnquiryForm() {
-  const [purposeId, setPurposeId] = useState<PurposeId>("hiring");
-  const [topic, setTopic] = useState(purposeOptions[0].defaultTopic);
+interface ContactEnquiryFormProps {
+  short?: boolean;
+  purpose?: Exclude<PurposeId, "candidate">;
+  topic?: string;
+}
+
+export function ContactEnquiryForm({ short = false, purpose = "hiring", topic: subject }: ContactEnquiryFormProps = {}) {
+  const topicFor = (option: PurposeOption) =>
+    subject && option.id !== "candidate" ? subject : option.defaultTopic;
+  const initialPurpose = purposeOptions.find((option) => option.id === purpose) ?? purposeOptions[0];
+  const [purposeId, setPurposeId] = useState<PurposeId>(initialPurpose.id);
+  const [topic, setTopic] = useState(topicFor(initialPurpose));
   const [status, setStatus] = useState<{ kind: "sent" | "error"; text: string } | null>(null);
   const [sending, setSending] = useState(false);
   const [engaged, setEngaged] = useState(false);
@@ -85,11 +98,11 @@ export function ContactEnquiryForm() {
   const activePurpose = purposeOptions.find((option) => option.id === purposeId) ?? purposeOptions[0];
   const showCompany = purposeId !== "candidate";
   const showCvUpload = purposeId === "candidate";
-  const roleField = roleFieldByPurpose[purposeId];
+  const roleField = short && purposeId !== "candidate" ? null : roleFieldByPurpose[purposeId];
 
   function selectPurpose(option: PurposeOption) {
     setPurposeId(option.id);
-    setTopic(option.defaultTopic);
+    setTopic(topicFor(option));
     if (option.id !== "candidate") {
       setCvFile(null);
       setCvError(null);
@@ -210,7 +223,7 @@ export function ContactEnquiryForm() {
           <label htmlFor="contact-name" className="text-small font-semibold text-navy">
             Your name
           </label>
-          <input id="contact-name" name="name" type="text" required placeholder="Full name" className={inputClasses} />
+          <input id="contact-name" name="name" type="text" autoComplete="name" required placeholder="Full name" className={inputClasses} />
         </div>
 
         {roleField && (
@@ -233,7 +246,7 @@ export function ContactEnquiryForm() {
             <label htmlFor="contact-company" className="text-small font-semibold text-navy">
               Company
             </label>
-            <input id="contact-company" name="company" type="text" placeholder="Organisation name" className={inputClasses} />
+            <input id="contact-company" name="company" type="text" autoComplete="organization" placeholder="Organisation name" className={inputClasses} />
           </div>
         )}
 
@@ -269,17 +282,17 @@ export function ContactEnquiryForm() {
           <label htmlFor="contact-email" className="text-small font-semibold text-navy">
             Email address
           </label>
-          <input id="contact-email" name="email" type="email" required placeholder="you@company.com" className={inputClasses} />
+          <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@company.com" className={inputClasses} />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-phone" className="text-small font-semibold text-navy">
-            Phone number
+            Phone number{short && <span className="font-normal text-text-secondary"> (optional)</span>}
           </label>
-          <input id="contact-phone" name="phone" type="tel" placeholder="Your preferred number" className={inputClasses} />
+          <input id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your preferred number" className={inputClasses} />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        {!short && <div className="flex flex-col gap-1.5">
           <label htmlFor="contact-whatsapp" className="text-small font-semibold text-navy">
             WhatsApp number
           </label>
@@ -290,9 +303,9 @@ export function ContactEnquiryForm() {
             placeholder="If different from your phone number"
             className={inputClasses}
           />
-        </div>
+        </div>}
 
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
+        {!short && <div className="flex flex-col gap-1.5 sm:col-span-2">
           <label htmlFor="contact-topic" className="text-small font-semibold text-navy">
             How can we help?
           </label>
@@ -309,7 +322,7 @@ export function ContactEnquiryForm() {
               </option>
             ))}
           </select>
-        </div>
+        </div>}
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <label htmlFor="contact-message" className="text-small font-semibold text-navy">

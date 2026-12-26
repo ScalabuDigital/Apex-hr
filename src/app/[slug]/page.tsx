@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { isReservedSlug } from "@/config/reserved-slugs";
 import { findRenamedPostSlug, getPostBySlug, getRelatedPosts } from "@/lib/wordpress";
 import { ArticlePageTemplate } from "@/components/templates/article-page-template";
+import { isSharedLogin } from "@/lib/articles/conversion";
 import { buildMetadata, titleWithShortForm } from "@/lib/seo/metadata";
 import { getBlogPostingJsonLd, getBreadcrumbJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import { routes } from "@/config/routes";
@@ -103,7 +104,8 @@ export default async function ArticlePage({ params }: PageProps) {
       headline: article.title,
       description: article.excerpt,
       imageUrl: article.featuredImage?.url,
-      authorName: article.author?.name,
+      // The shared "admin" login is not a person, so it is never named as one.
+      authorName: isSharedLogin(article.author?.name) ? undefined : article.author?.name,
       datePublished: article.publishedAt,
       dateModified: article.modifiedAt,
     }),

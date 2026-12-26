@@ -706,7 +706,7 @@ Vary section silhouettes. Do not wrap all sixteen sections in identical cards.
 - Clear title, summary, author/reviewer and dates.
 - Optional table of contents for long articles.
 - Body text prioritises reading comfort over decorative layouts.
-- Related services and CTA appear after substantive content.
+- Related services and the enquiry form appear after substantive content. One subject-matched service prompt may sit between two main sections, never inside one.
 - Sources and update information are visually discoverable.
 
 ### 18.7 Case study

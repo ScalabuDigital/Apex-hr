@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, UserRound } from "lucide-react";
+import { CalendarDays, UserRound } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section } from "@/components/layout/section";
 import { SectionKicker } from "@/components/ui/section-kicker";
 import { Card } from "@/components/ui/card";
-import { LinkButton } from "@/components/ui/link-button";
+import { ArticleEnquirySection, ArticleInlineCta } from "@/components/content/article-cta";
 import { RevealHeading } from "@/components/motion/reveal-heading";
 import { FadeUp } from "@/components/motion/fade-up";
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
-import { routes } from "@/config/routes";
+import { getArticleService, isSharedLogin, repeatsOpening, splitArticleHtml } from "@/lib/articles/conversion";
 import type { RouteRecord } from "@/types/route";
 import { INSIGHT_IMAGE_PLACEHOLDER, type Article } from "@/lib/wordpress";
 
@@ -29,7 +29,8 @@ function formatDate(iso: string): string {
  * Root-level WordPress article page (`/[slug]/`), per DESIGN.md section
  * 18.6 "Insight article": a reading-first layout (title, summary,
  * author/dates up front, ~680-760px body column, related content and CTA
- * only after the substantive article), rather than the wider two-column
+ * after the substantive article, plus one subject-matched prompt between
+ * two sections), rather than the wider two-column
  * marketing hero used by service/sector/location pages — an article is
  * read, not sold. Uses the same site-wide "Layered Rise and Reveal"
  * on-scroll entrance system as every other template.
@@ -38,6 +39,8 @@ export function ArticlePageTemplate({ article, breadcrumbTrail, relatedArticles 
   const primaryCategory = article.categories[0];
   const publishedLabel = formatDate(article.publishedAt);
   const wasUpdated = article.modifiedAt && article.modifiedAt !== article.publishedAt;
+  const service = getArticleService(article.slug, article.contentHtml);
+  const [opening, rest] = service ? splitArticleHtml(article.contentHtml) : [article.contentHtml, null];
   const updatedLabel = wasUpdated ? formatDate(article.modifiedAt) : null;
 
   return (
@@ -53,7 +56,7 @@ export function ArticlePageTemplate({ article, breadcrumbTrail, relatedArticles 
             {article.author && (
               <span className="inline-flex items-center gap-2">
                 <UserRound aria-hidden="true" className="h-4 w-4" />
-                {article.author.name}
+                {isSharedLogin(article.author.name) ? "Apex HR LLC" : article.author.name}
               </span>
             )}
             {publishedLabel && (
@@ -80,18 +83,26 @@ export function ArticlePageTemplate({ article, breadcrumbTrail, relatedArticles 
 
       <Section tone="page">
         <div className="mx-auto max-w-[var(--container-reading)]">
-          {article.excerpt && (
-            <p className="text-lead text-text-secondary">{article.excerpt}</p>
+          {article.excerpt && !repeatsOpening(article.excerpt, article.contentHtml) && (
+            <p className="mb-8 text-lead text-text-secondary">{article.excerpt}</p>
           )}
           <div
-            className="wp-content mt-8"
+            className="wp-content"
             // Content has already been sanitised server-side (allow-listed
             // tags/attributes only, scripts/handlers/unsafe protocols
             // stripped) — see src/lib/wordpress/sanitize.ts.
-            dangerouslySetInnerHTML={{ __html: article.contentHtml }}
+            dangerouslySetInnerHTML={{ __html: opening }}
           />
+          {service && rest && (
+            <>
+              <ArticleInlineCta service={service} />
+              <div className="wp-content" dangerouslySetInnerHTML={{ __html: rest }} />
+            </>
+          )}
         </div>
       </Section>
+
+      <ArticleEnquirySection service={service} />
 
       {relatedArticles.length > 0 && (
         <Section tone="card">
@@ -124,29 +135,6 @@ export function ArticlePageTemplate({ article, breadcrumbTrail, relatedArticles 
           </StaggerContainer>
         </Section>
       )}
-
-      <div className="flex flex-col gap-6 bg-gold p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:p-14">
-        <RevealHeading>
-          <h3 className="font-display text-h2 font-bold text-navy">
-            Talk to Apex HR about your workforce
-          </h3>
-          <p className="mt-2 max-w-md text-body text-navy/80">
-            Whether this raised a question or a decision you&apos;re facing, an adviser can help
-            you think it through.
-          </p>
-        </RevealHeading>
-        <FadeUp delay={0.15} className="shrink-0">
-          <LinkButton
-            href={routes.contact.path}
-            variant="primary"
-            surface="light"
-            data-analytics-id="article-cta-contact"
-          >
-            Speak to an adviser
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </LinkButton>
-        </FadeUp>
-      </div>
     </div>
   );
 }
