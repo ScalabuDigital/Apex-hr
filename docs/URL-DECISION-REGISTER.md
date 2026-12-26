@@ -417,3 +417,11 @@ These are approval gates, not permission to invent content or integrations.
 **Decision (user instruction, 26 December 2026):** The homepage shows the partnership plans and prices where the empty "Apex experts" section was. This changes item 11 of the homepage order in CLAUDE.md section 11. No URL changes; `/experts/` stays Provisional.
 
 **Implementation:** `src/app/page.tsx` renders `PartnershipPricingBand` with its `homepage` layout, from the same `src/content/partnership-plans.ts` source as D-026.
+
+## D-028 — Visitor sitemap page at `/sitemap/`
+
+**Decision (user instruction, 26 December 2026):** Add a readable sitemap page at `/sitemap/`, linked from the footer. It is Confirmed and indexable. The XML sitemaps for search engines stay at `/sitemap.xml` and are unchanged apart from listing the new page.
+
+**Reason:** Chrome no longer applies the stylesheet used by the XML sitemaps, so visitors who open `/sitemap.xml` see raw code.
+
+**Implementation:** `src/lib/seo/html-sitemap.ts` builds the page from the content manifest, published WordPress articles and open vacancies, the same sources as the XML sitemaps. `tests/unit/html-sitemap.test.tsx` checks that both list the same pages.

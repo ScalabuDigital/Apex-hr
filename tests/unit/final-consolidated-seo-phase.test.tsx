@@ -256,20 +256,20 @@ describe("Route inventory and sitemap", () => {
     );
   });
 
-  it("sitemap contains exactly 228 URLs, matching the indexable manifest entries minus the hidden insight categories, with no lastModified field", async () => {
+  it("sitemap contains exactly 229 URLs, matching the indexable manifest entries minus the hidden insight categories, with no lastModified field", async () => {
     // WordPress is unconfigured in the test environment (no WORDPRESS_API_URL),
     // so sitemap() contributes zero article entries here — see
     // tests/unit/wordpress.test.ts for WordPress-specific sitemap coverage
-    // with a mocked API. 236 indexable manifest entries = 211 + the Insights
-    // hub and its 8 category pages (D-016) + /privacy-policy/, /partnership/
-    // and the confirmed Job Board (/jobs/, D-019) + 12 training pages (D-021).
+    // with a mocked API. 237 indexable manifest entries = 211 + the Insights
+    // hub and its 8 category pages (D-016) + /privacy-policy/, /partnership/,
+    // /sitemap/ (D-028) and the confirmed Job Board (/jobs/, D-019) + 12 training pages (D-021).
     // Insight category pages are
     // only listed while they have published WordPress articles, and with
-    // WordPress unconfigured none do, so the sitemap holds 236 - 8 = 228.
+    // WordPress unconfigured none do, so the sitemap holds 237 - 8 = 229.
     const entries = flattenSitemapGroups(await getSitemapGroups());
-    expect(entries.length).toBe(228);
+    expect(entries.length).toBe(229);
     const indexable = contentManifest.filter((e) => e.indexable);
-    expect(indexable.length).toBe(236);
+    expect(indexable.length).toBe(237);
     expect(entries.length).toBe(indexable.filter((e) => e.pageType !== "insightCategory").length);
     for (const entry of entries) {
       expect(entry.lastModified).toBeUndefined();

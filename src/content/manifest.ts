@@ -19,6 +19,7 @@ import {
 } from "@/content/supporting-pages-data";
 import { findTalentPageContent } from "@/content/find-talent";
 import { privacyPolicyLead } from "@/content/privacy-policy-data";
+import { sitemapPageLead } from "@/content/sitemap-page";
 import { trainingHubs, trainingProgrammePath, trainingProgrammeRoute, trainingProgrammes } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";
 import {
@@ -485,6 +486,16 @@ function buildManifest(): ContentManifestEntry[] {
       primaryKeyword: "Apex HR privacy policy",
       relatedPages: [routes.contact.path],
       legalReviewRequired: true,
+    },
+    {
+      pageType: "generalInformation",
+      route: routes.sitemap,
+      audience: "general",
+      lead: sitemapPageLead,
+      intent: "Help visitors find any page on the Apex HR website",
+      h1: "Sitemap",
+      primaryKeyword: "Apex HR sitemap",
+      relatedPages: [routes.services.path, routes.insights.path, routes.contact.path],
     },
   ];
 
