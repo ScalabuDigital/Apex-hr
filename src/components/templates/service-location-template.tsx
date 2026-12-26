@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SectionKicker } from "@/components/ui/section-kicker";
 import { LinkButton } from "@/components/ui/link-button";
 import { FaqWithContactForm } from "@/components/content/faq-with-contact-form";
+import { PartnershipPricingBand } from "@/components/sections/partnership-pricing-band";
 import { RevealHeading } from "@/components/motion/reveal-heading";
 import { FadeUp } from "@/components/motion/fade-up";
 import { SlideInRight } from "@/components/motion/slide-in";
@@ -137,6 +138,8 @@ export function ServiceLocationTemplate({
           </StaggerContainer>
         </aside>
       </section>
+
+      <PartnershipPricingBand />
 
       {faqs.length > 0 && (
         <section className="bg-surface-card p-8 sm:p-10 lg:p-14">

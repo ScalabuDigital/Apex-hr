@@ -405,3 +405,9 @@ The structural conflicts requested for this round are resolved. The following ro
 - Additional service candidates listed above.
 
 These are approval gates, not permission to invent content or integrations.
+
+## D-026 — Partnership pricing on every service page
+
+**Decision (user instruction, 26 December 2026):** Show the approved partnership plans and prices on all service pages: individual services, service families and the service-location pages. No URL changes.
+
+**Implementation:** `src/content/partnership-plans.ts` is the single source of plan names, prices and allocations for `/partnership/` and the `PartnershipPricingBand` section. The band states that these are monthly plan prices, not a fixed fee for the individual service. No `Offer` or price structured data is added to service pages.
