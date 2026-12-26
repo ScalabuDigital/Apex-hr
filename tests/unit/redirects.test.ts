@@ -1,14 +1,31 @@
 import { describe, expect, it } from "vitest";
 import { redirectRules } from "@/config/redirects";
+import { serviceCategories, services } from "@/config/services";
 
 describe("redirect registry", () => {
-  it("contains the full 72-rule master-workbook registry plus the 44 Batch 3 category-location redirects and 1 article redirect", () => {
-    expect(redirectRules.length).toBe(117);
+  it("contains the full 72-rule master-workbook registry plus the 44 Batch 3 category-location redirects, 1 article redirect and 6 old service addresses", () => {
+    expect(redirectRules.length).toBe(123);
   });
 
   it("sends the retired small-business HR article address to the live article (D-024)", () => {
     const rule = redirectRules.find((entry) => entry.source === "/15-small-business-hr-support-companies-uk/");
     expect(rule?.destination).toBe("/15-small-business-hr-support-companies-in-the-uk/");
+  });
+
+  it("sends the old service addresses linked from articles to live service pages (D-025)", () => {
+    const expected: Record<string, string> = {
+      "/services/outsourced-hr-services/": "/services/outsourced-hr-services-firm-in-the-uk/",
+      "/services/retained-hr-services/": "/services/retained-hr-services-firm-in-the-uk/",
+      "/services/payroll-advisory/": "/services/payroll-advisory-firm-in-the-uk/",
+      "/services/employee-handbooks-hr-policies/": "/services/employee-handbooks-and-hr-policies-firm-in-the-uk/",
+      "/services/fractional-hr-director-chief-people-officer/": "/services/fractional-hr-director-chief-people-officer-firm-in-the-uk/",
+      "/services/hr-compliance-audit/": "/services/hr-compliance-audit-firm-in-the-uk/",
+    };
+    const livePaths = new Set([...services, ...serviceCategories].map((entry) => `/services/${entry.slug}/`));
+    for (const [source, destination] of Object.entries(expected)) {
+      expect(redirectRules.find((rule) => rule.source === source)?.destination).toBe(destination);
+      expect(livePaths.has(destination), `${destination} is not a service page`).toBe(true);
+    }
   });
 
   it("has no duplicate source URLs", () => {

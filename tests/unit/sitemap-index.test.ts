@@ -185,7 +185,7 @@ describe("10. No retired service or sector slug is present in any child sitemap"
 });
 
 describe("11. No redirect source or noindex URL is included", () => {
-  it("no child sitemap contains any of the 117 redirect rule sources", async () => {
+  it("no child sitemap contains any of the 123 redirect rule sources", async () => {
     const allLocs = new Set<string>();
     for (const path of CHILD_SITEMAP_PATHS) {
       const { doc } = await xmlDocFrom(await CHILD_SITEMAP_HANDLERS[path]());

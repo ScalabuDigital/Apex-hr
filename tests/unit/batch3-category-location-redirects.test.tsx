@@ -206,7 +206,7 @@ describe("Batch 3 — sitemap and route-record consistency", () => {
     ).toEqual([]);
   });
 
-  it("has no redirect source that is also a published canonical path (all 117 rules, not just D-015)", () => {
+  it("has no redirect source that is also a published canonical path (all 123 rules, not just D-015)", () => {
     const canonicalPaths = new Set(contentManifest.map((entry) => entry.canonicalPath));
     const conflicts = redirectRules.filter((rule) => canonicalPaths.has(rule.source));
     expect(conflicts).toEqual([]);
