@@ -260,6 +260,15 @@ describe("ICO link uses the real, public ICO website with a safe external-link p
   });
 });
 
+describe("Business address", () => {
+  it("is shown in the 'Who we are' and 'Contact us' sections", () => {
+    for (const id of ["who-we-are", "contact-us"]) {
+      const section = privacyPolicySections.find((item) => item.id === id);
+      expect(JSON.stringify(section), id).toContain("Covent Garden, London, WC2H 9JQ");
+    }
+  });
+});
+
 describe("No fabricated legal identifiers", () => {
   it("the page never states a company registration number, ICO registration number, or registered office", () => {
     const html = renderToString(<PrivacyPolicyPage />);
