@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { Container } from "@/components/layout/container";
+import { SocialLinks } from "@/components/layout/social-links";
 import { footerNavigation, primaryCta } from "@/config/navigation";
 import { LinkButton } from "@/components/ui/link-button";
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
@@ -60,6 +61,7 @@ export function SiteFooter() {
             >
               {primaryCta.label}
             </LinkButton>
+            <SocialLinks className="mt-8" />
           </StaggerItem>
 
           <StaggerItem>

@@ -219,7 +219,7 @@ No testimonials exist anywhere in the codebase. None are referenced by any templ
 - No verified years of operation, employee count, or organisation-wide statistics — the Trust section on the homepage intentionally uses non-quantified capability statements instead (see `src/content/home.ts`).
 - No accreditations, awards or professional-body memberships are referenced anywhere.
 - No client logos exist for a logo marquee.
-- `siteConfig.socialProfiles` (`src/config/site.ts`) is an empty array — no social profile URLs are known.
+- `siteConfig.socialProfiles` (`src/config/site.ts`) lists the client-confirmed LinkedIn, Instagram, Facebook and YouTube profiles (26 December 2026).
 
 ## 8. Missing contact information
 
