@@ -13,7 +13,7 @@ import { WhyApexSection } from "@/components/sections/why-apex-section";
 import { SectorOverviewSection } from "@/components/sections/sector-overview-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
-import { ExpertsSection } from "@/components/sections/experts-section";
+import { PartnershipPricingBand } from "@/components/sections/partnership-pricing-band";
 import { CandidateGatewaySection } from "@/components/sections/candidate-gateway-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
@@ -130,7 +130,7 @@ describe("2. Homepage has exactly one semantic <h1> across every section it comp
       <SectorOverviewSection key="sector" />,
       <ProcessSection key="process" />,
       <CaseStudiesSection key="case-studies" />,
-      <ExpertsSection key="experts" />,
+      <PartnershipPricingBand homepage key="pricing" />,
       <CandidateGatewaySection key="candidate" />,
       <FaqSection key="faq" />,
       <FinalCtaSection key="cta" />,

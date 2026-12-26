@@ -11,7 +11,8 @@ import { routes } from "@/config/routes";
 /**
  * Apex experts per DESIGN.md 17.8. No approved practitioner profiles exist
  * yet — never generate a fake practitioner or AI-generated portrait. The
- * card design below exists ready for when approved profiles land.
+ * card design below exists ready for when approved profiles land. Not on the
+ * homepage at present: partnership pricing took its place (D-027).
  */
 export function ExpertsSection() {
   return (

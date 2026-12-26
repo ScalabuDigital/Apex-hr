@@ -411,3 +411,9 @@ These are approval gates, not permission to invent content or integrations.
 **Decision (user instruction, 26 December 2026):** Show the approved partnership plans and prices on all service pages: individual services, service families and the service-location pages. No URL changes.
 
 **Implementation:** `src/content/partnership-plans.ts` is the single source of plan names, prices and allocations for `/partnership/` and the `PartnershipPricingBand` section. The band states that these are monthly plan prices, not a fixed fee for the individual service. No `Offer` or price structured data is added to service pages.
+
+## D-027 — Partnership pricing replaces the homepage experts section
+
+**Decision (user instruction, 26 December 2026):** The homepage shows the partnership plans and prices where the empty "Apex experts" section was. This changes item 11 of the homepage order in CLAUDE.md section 11. No URL changes; `/experts/` stays Provisional.
+
+**Implementation:** `src/app/page.tsx` renders `PartnershipPricingBand` with its `homepage` layout, from the same `src/content/partnership-plans.ts` source as D-026.

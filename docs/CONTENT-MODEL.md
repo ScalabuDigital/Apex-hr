@@ -316,7 +316,7 @@ The homepage uses structured fields in this order:
 8. `sectorOverview`
 9. `deliveryProcess`
 10. `featuredCaseStudies`
-11. `featuredExperts`
+11. `partnershipPricing` (D-027; replaces `featuredExperts` until approved profiles exist)
 12. `candidateGateway`
 13. `latestInsights`
 14. `employerFaqs`
