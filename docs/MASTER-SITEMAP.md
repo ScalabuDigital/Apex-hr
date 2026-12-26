@@ -67,6 +67,7 @@ The counts above include canonical pages, dynamic route patterns, explicit redir
 | About | `/about/` | Confirmed | P1 |
 | Partnership | `/partnership/` | Confirmed | P1 |
 | Contact | `/contact/` | Corrected | P1 |
+| Sitemap (visitor page) | `/sitemap/` | Confirmed (D-028) | P1 |
 | For Employers | `/for-employers/` | Provisional | P1 |
 | Find Talent | `/find-talent/` | Confirmed | P1 |
 | Case Studies | `/case-study/` | Confirmed | P1 |

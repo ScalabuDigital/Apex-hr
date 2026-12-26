@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/layout/social-links";
 import { footerNavigation, primaryCta } from "@/config/navigation";
 import { LinkButton } from "@/components/ui/link-button";
 import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
+import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 
 function FooterColumn({
@@ -76,10 +77,16 @@ export function SiteFooter() {
           </StaggerItem>
         </StaggerContainer>
 
-        <div className="mt-14 border-t border-white/15 pt-8 text-small text-white/60">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 text-small text-white/60 sm:flex-row sm:items-center sm:gap-8">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
           </p>
+          <Link
+            href={routes.sitemap.path}
+            className="self-start text-white/80 underline-offset-4 hover:text-white hover:underline sm:self-auto"
+          >
+            {routes.sitemap.label}
+          </Link>
         </div>
       </Container>
     </footer>

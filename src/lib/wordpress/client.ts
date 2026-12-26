@@ -524,7 +524,7 @@ export async function getRelatedPosts(post: Article, limit: number): Promise<Art
 }
 
 /**
- * The only post fields the XML sitemap needs: the slug, the modified date
+ * The only post fields the sitemaps need: the slug, title, modified date
  * and the featured image (featured media, then Yoast's Open Graph image).
  * The full `_embed` + content payload is roughly 8–11 MB for ~80 posts,
  * over Next.js's 2 MB data-cache limit, so it was re-downloaded on every
@@ -534,7 +534,7 @@ const SITEMAP_POST_FIELDS =
   "id,slug,status,title,modified,modified_gmt,featured_media,yoast_head_json.og_image,_links.wp:featuredmedia,_embedded";
 
 /** A published article as the sitemap needs it. */
-export type SitemapPost = Pick<Article, "slug" | "modifiedAt" | "featuredImage">;
+export type SitemapPost = Pick<Article, "slug" | "title" | "modifiedAt" | "featuredImage">;
 
 /**
  * Fetches every published post across all pages, for sitemap generation
@@ -567,6 +567,7 @@ export async function getAllPublishedPostsForSitemap(): Promise<SitemapPost[]> {
       const title = stripHtmlToPlainText(post.title?.rendered ?? "");
       all.push({
         slug: post.slug,
+        title,
         modifiedAt: post.modified_gmt ? `${post.modified_gmt}Z` : post.modified,
         featuredImage: resolveFeaturedImage(post, "", title),
       });

@@ -166,6 +166,15 @@ export const routes = {
     status: "confirmed",
     readyToIndex: true,
   },
+  // Visitor-facing sitemap (docs/URL-DECISION-REGISTER.md D-028). The XML
+  // sitemaps for search engines stay at /sitemap.xml.
+  sitemap: {
+    id: "sitemap",
+    label: "Sitemap",
+    path: "/sitemap/",
+    status: "confirmed",
+    readyToIndex: true,
+  },
 } as const satisfies Record<string, RouteRecord>;
 
 export type RouteKey = keyof typeof routes;

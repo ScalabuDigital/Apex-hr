@@ -82,6 +82,7 @@ describe("slim sitemap post fetch", () => {
     expect(posts.map((post) => post.slug)).toEqual(["post-1", "post-2", "post-3", "post-4"]);
     expect(posts[0]).toEqual({
       slug: "post-1",
+      title: "Post 1 – title",
       modifiedAt: "2026-11-01T09:00:00Z",
       featuredImage: { url: "https://blog.apexhrllc.co.uk/wp-content/uploads/1.jpg", alt: "Alt 1", width: 1200, height: 630 },
     });
